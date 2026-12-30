@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Lavadero Brillo · Demo de David Sanguina Tech</title>
+<meta name="description" content="Sistema para lavaderos: el cliente reserva y sigue su auto en vivo, la playa maneja los turnos y el dueño ve la caja del día.">
+<meta name="theme-color" content="#061226">
+<meta property="og:title" content="Sistema para lavaderos · Probá las tres pantallas">
+<meta property="og:description" content="Cliente, playa y dueño: reservas, seguimiento del auto en vivo y caja del día.">
+<meta property="og:image" content="https://davidsanguina.netlify.app/og-image.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%230284c7'/%3E%3Ctext x='32' y='45' font-size='34' text-anchor='middle'%3E%F0%9F%9A%97%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+:root{--c1:#0ea5e9;--c2:#4f46e5;--ink:#0b1a33;--mut:#64748b;--bg:#eef4fb;--so:Sora,Inter,system-ui,sans-serif}
+html{background:#061226}
+body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg);max-width:480px;margin:0 auto;min-height:100vh;min-height:100dvh;position:relative}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{font-family:var(--so)}
+.dbar{background:#061226;color:#cbd5e1;font-size:12.5px;padding:9px 14px;display:flex;gap:8px;align-items:center;justify-content:space-between}
+.dbar b{color:#fff}
+.dbar a{color:#4ade80;font-weight:700;white-space:nowrap}
+.hero{background:linear-gradient(140deg,#061226,#0b2a5c 55%,#0369a1);color:#fff;padding:16px 18px 62px;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;right:-70px;top:-70px;width:240px;height:240px;border-radius:50%;background:radial-gradient(circle,rgba(56,189,248,.55),transparent 70%)}
+.hero>*{position:relative;z-index:1}
+.bk{display:inline-block;font-size:13px;font-weight:700;background:rgba(255,255,255,.16);padding:6px 12px;border-radius:99px}
+.hero h1{font-size:28px;font-weight:800;letter-spacing:-.8px;margin-top:14px}
+.hero p{color:#bae6fd;font-size:14.5px;margin-top:4px}
+.roles{position:sticky;top:0;z-index:30;margin:-44px 14px 0;background:#fff;border-radius:20px;padding:6px;display:grid;grid-template-columns:repeat(3,1fr);gap:4px;box-shadow:0 12px 30px rgba(6,18,38,.22)}
+.roles button{padding:11px 4px;border-radius:15px;font-weight:700;font-size:13.5px;color:var(--mut)}
+.roles button small{display:block;font-weight:500;font-size:11px;margin-top:1px}
+.roles button.on{background:linear-gradient(135deg,var(--c1),var(--c2));color:#fff}
+.tip{text-align:center;font-size:12.5px;color:var(--mut);margin-top:10px}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 16px 0}
+.tabs button{padding:11px;border-radius:14px;background:#fff;font-weight:700;font-size:13.5px;box-shadow:0 2px 8px rgba(15,23,42,.06)}
+.tabs button.on{background:var(--ink);color:#fff}
+.sec{padding:20px 16px 0}
+.sec h2{font-size:16.5px;font-weight:700;letter-spacing:-.3px;display:flex;gap:9px;align-items:center}
+.sec h2 i{font-style:normal;width:26px;height:26px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font:700 12px var(--so)}
+.mic{margin:16px 16px 0;display:flex;gap:10px;align-items:center;background:#fff;padding:12px 16px;border-radius:16px;font-weight:700;font-size:14.5px;width:calc(100% - 32px);text-align:left;box-shadow:0 3px 12px rgba(15,23,42,.07);border:2px dashed #bae6fd}
+.mic small{display:block;font-weight:500;color:var(--mut);font-size:12px;margin-top:1px}
+.mic.on{border-color:#f59e0b;border-style:solid}
+.list{display:flex;flex-direction:column;gap:9px;margin-top:12px}
+.opt{display:flex;gap:12px;align-items:center;background:#fff;border:2px solid transparent;border-radius:18px;padding:11px;box-shadow:0 3px 12px rgba(15,23,42,.06);text-align:left;width:100%}
+.opt .em{width:48px;height:48px;border-radius:14px;background:#e0f2fe;display:grid;place-items:center;font-size:25px;flex:none}
+.opt b{font-size:14.5px;display:block}
+.opt span{font-size:12.5px;color:var(--mut)}
+.opt em{margin-left:auto;font-style:normal;font-weight:800;font-size:13.5px;color:#0369a1;white-space:nowrap}
+.opt.on{border-color:var(--c1)}
+.chips{display:flex;gap:8px;overflow-x:auto;margin-top:12px;padding-bottom:4px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{padding:10px 14px;border-radius:14px;background:#fff;font-weight:600;font-size:13.5px;white-space:nowrap;box-shadow:0 2px 8px rgba(15,23,42,.06);text-align:center}
+.chip small{display:block;font-weight:500;color:var(--mut);font-size:11.5px}
+.chip.on{background:var(--c1);color:#fff}
+.chip.on small{color:#fff;opacity:.85}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}
+.slot{padding:11px 0;border-radius:12px;background:#fff;font-weight:700;font-size:13.5px;box-shadow:0 2px 8px rgba(15,23,42,.06)}
+.slot.on{background:var(--c1);color:#fff}
+.slot:disabled{background:#e2e8f0;color:#a3adbb;box-shadow:none;text-decoration:line-through}
+.hint{font-size:13px;color:var(--mut);margin-top:12px}
+input{width:100%;font:inherit;font-size:16px;border:1.5px solid #dbe3ee;border-radius:14px;padding:13px;background:#fff;color:var(--ink);outline:none;margin-top:10px}
+input:focus{border-color:var(--c1)}
+.card{margin:16px 16px 0;background:#fff;border-radius:22px;padding:18px;box-shadow:0 6px 20px rgba(15,23,42,.08)}
+.card h3{font-size:17px;font-weight:800;letter-spacing:-.3px}
+.card .sub{font-size:13px;color:var(--mut);margin-top:3px}
+.tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.5px;color:#0369a1;background:#e0f2fe;padding:4px 9px;border-radius:99px;margin-bottom:8px}
+.steps{margin-top:16px;position:relative}
+.stp{display:flex;gap:14px;align-items:flex-start;padding-bottom:18px;position:relative}
+.stp:last-child{padding-bottom:0}
+.stp:not(:last-child):before{content:"";position:absolute;left:15px;top:32px;bottom:0;width:3px;border-radius:3px;background:#e2e8f0}
+.stp.done:not(:last-child):before{background:#22c55e}
+.stp i{font-style:normal;width:33px;height:33px;border-radius:50%;background:#e2e8f0;color:#94a3b8;display:grid;place-items:center;font-size:15px;font-weight:800;flex:none;position:relative;z-index:1}
+.stp.done i{background:#22c55e;color:#fff}
+.stp.now i{background:var(--c1);color:#fff;box-shadow:0 0 0 6px rgba(14,165,233,.22);animation:pu 1.6s ease-in-out infinite}
+@keyframes pu{50%{box-shadow:0 0 0 11px rgba(14,165,233,.08)}}
+.stp b{font-size:14.5px;display:block;color:#94a3b8;padding-top:6px}
+.stp.done b,.stp.now b{color:var(--ink)}
+.stp span{font-size:12.5px;color:var(--mut)}
+.fid{margin:16px 16px 0;border-radius:22px;padding:18px;color:#fff;background:linear-gradient(135deg,#0b2a5c,#4f46e5)}
+.fid b{font:700 16px var(--so)}
+.fid p{font-size:13px;color:#c7d2fe;margin-top:3px}
+.dots{display:flex;gap:8px;margin-top:14px}
+.dots i{flex:1;aspect-ratio:1;border-radius:50%;border:2px dashed rgba(255,255,255,.45);display:grid;place-items:center;font-style:normal;font-size:16px}
+.dots i.f{border:0;background:#fff}
+.dots i.g{border:0;background:#fbbf24}
+.car{margin:10px 16px 0;background:#fff;border-radius:20px;padding:14px;box-shadow:0 4px 14px rgba(15,23,42,.07);border-left:6px solid #cbd5e1}
+.car.e1{border-color:#f59e0b}.car.e2{border-color:#0ea5e9}.car.e3{border-color:#8b5cf6}.car.e4{border-color:#22c55e}.car.e0{border-color:#94a3b8}
+.car .r{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.car b{font-size:15.5px}
+.car .v{font-size:13px;color:var(--mut);margin-top:2px}
+.car .h{font:800 15px var(--so);white-space:nowrap}
+.pill{display:inline-block;font-size:11.5px;font-weight:700;padding:4px 10px;border-radius:99px;margin-top:8px;background:#f1f5f9;color:#475569}
+.e1 .pill{background:#fef3c7;color:#b45309}.e2 .pill{background:#e0f2fe;color:#0369a1}.e3 .pill{background:#ede9fe;color:#6d28d9}.e4 .pill{background:#dcfce7;color:#15803d}
+.nx{width:100%;margin-top:12px;padding:13px;border-radius:14px;background:var(--ink);color:#fff;font-weight:700;font-size:14.5px}
+.nx.w{background:#25d366;color:#052e16}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.grp{padding:18px 16px 0;font:700 13px Inter;letter-spacing:1px;color:var(--mut);text-transform:uppercase}
+.kp{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 16px 0}
+.k{background:#fff;border-radius:20px;padding:16px;box-shadow:0 4px 14px rgba(15,23,42,.07)}
+.k span{font-size:12.5px;color:var(--mut);font-weight:600}
+.k b{display:block;font:800 25px var(--so);letter-spacing:-.8px;margin-top:4px}
+.k.big{grid-column:1/3;background:linear-gradient(135deg,#061226,#0b2a5c);color:#fff}
+.k.big span{color:#93c5fd}
+.k.big b{font-size:33px}
+.k small{font-size:12px;color:var(--mut);display:block;margin-top:2px}
+.k.big small{color:#bae6fd}
+.bar{margin-top:12px}
+.bar div{display:flex;justify-content:space-between;font-size:13.5px;font-weight:600}
+.bar u{display:block;height:9px;border-radius:9px;background:#e2e8f0;margin-top:5px;overflow:hidden;text-decoration:none}
+.bar u s{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,var(--c1),var(--c2))}
+.row{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid #f1f5f9;font-size:14px}
+.row:last-child{border:0}
+.row span{color:var(--mut)}
+.note{margin:22px 16px 0;padding:16px;border-radius:20px;background:#061226;color:#cbd5e1;font-size:13.5px;line-height:1.5}
+.note b{color:#fff;font-family:var(--so)}
+.note a{display:block;margin-top:12px;background:#25d366;color:#052e16;text-align:center;padding:13px;border-radius:14px;font-weight:800}
+.pad{height:120px}
+.bot{position:fixed;left:50%;transform:translateX(-50%);bottom:12px;width:calc(100% - 24px);max-width:456px;z-index:20;background:#fff;border-radius:20px;padding:10px;box-shadow:0 14px 40px rgba(15,23,42,.25)}
+.bot .sum{font-size:12.5px;color:var(--mut);padding:2px 6px 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.go{width:100%;background:#16a34a;color:#fff;border-radius:14px;padding:15px;font-weight:800;font-size:15.5px}
+.go.off{background:#cbd5e1;color:#64748b}
+.toast{position:fixed;left:50%;bottom:112px;transform:translateX(-50%) translateY(20px);background:#0f172a;color:#fff;font-weight:600;font-size:13.5px;padding:11px 16px;border-radius:14px;opacity:0;transition:.3s;pointer-events:none;z-index:50;max-width:88%;text-align:center}
+.toast.on{opacity:1;transform:translateX(-50%)}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div class="toast" id="toast"></div>
+<script>
+const WA = '595961310421';
+const NEG = 'Lavadero Brillo';
+const SV = [['Lavado exterior', '30 min', 30000, '🚿', ['exterior', 'simple', 'rapido']], ['Lavado completo', '1 h', 50000, '🧽', ['completo']], ['Lavado de motor', '45 min', 40000, '⚙️', ['motor']], ['Limpieza de tapizados', '2 h', 150000, '🛋️', ['tapizado', 'interior']], ['Encerado y pulido', '2 h', 180000, '✨', ['encerado', 'pulido', 'cera']], ['Lavado de moto', '30 min', 20000, '🏍️', ['moto']]];
+const TP = [['Auto', 0], ['Camioneta o SUV', 15000]];
+const ST = ['Reservado', 'En espera', 'Lavando', 'Secado y detalles', 'Listo para retirar', 'Entregado'];
+const SD = ['Tu turno está confirmado', 'Recibimos tu vehículo', 'Lo estamos lavando ahora', 'Últimos detalles', 'Pasá a buscarlo cuando quieras', ''];
+const A = [
+  { h: '8:00', c: 'Marcos R.', v: 'Toyota Hilux · BCD 412', sv: 1, tp: 1, e: 5 },
+  { h: '8:30', c: 'Laura G.', v: 'Kia Picanto · AAHG 221', sv: 0, tp: 0, e: 5 },
+  { h: '9:00', c: 'Diego M.', v: 'VW Gol · CEF 908', sv: 1, tp: 0, e: 5 },
+  { h: '9:30', c: 'Ana P.', v: 'Hyundai Tucson · AABK 330', sv: 3, tp: 1, e: 3 },
+  { h: '10:00', c: 'José L.', v: 'Honda Wave · 512 HBT', sv: 5, tp: 0, e: 2 },
+  { h: '10:30', c: 'Carla S.', v: 'Toyota Vitz · AACD 774', sv: 1, tp: 0, e: 1 },
+  { h: '11:00', c: 'Rubén A.', v: 'Nissan Frontier · BJK 615', sv: 4, tp: 1, e: 0 },
+];
+const U = { rol: 'c', tab: 'r', sv: null, tp: 0, d: null, h: null, nm: '', ex: '', mio: null };
+const $ = (s) => document.querySelector(s);
+const gs = (n) => 'Gs. ' + String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const wa = (t) => 'https://wa.me/' + WA + '?text=' + encodeURIComponent(t);
+const nrm = (s) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+const aviso = (t) => { const e = $('#toast'); e.textContent = t; e.classList.add('on'); clearTimeout(aviso.t); aviso.t = setTimeout(() => e.classList.remove('on'), 3400); };
+const precio = (a) => SV[a.sv][2] + (a.sv === 5 ? 0 : TP[a.tp][1]);
+const DN = ['Domingo', 'Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado'];
+const D = [];
+for (let o = 0; D.length < 7; o++) { const f = new Date(); f.setDate(f.getDate() + o); if (f.getDay() === 0) continue; D.push({ off: o, w: f.getDay(), num: f.getDate() + '/' + (f.getMonth() + 1), lab: o === 0 ? 'Hoy' : o === 1 ? 'Mañana' : DN[f.getDay()].slice(0, 3) }); }
+function turnos(di) {
+  const out = [], now = new Date(), nm = now.getHours() * 60 + now.getMinutes();
+  for (let m = 7 * 60, i = 0; m < 18 * 60; m += 30, i++) out.push({ m, t: Math.floor(m / 60) + ':' + String(m % 60).padStart(2, '0'), off: (di * 7 + i * 11 + 3) % 5 === 0 || (D[di].off === 0 && m <= nm + 30) });
+  return out;
+}
+function vReservar() {
+  const ok = U.sv !== null && U.d !== null && U.h !== null;
+  const tot = U.sv === null ? 0 : precio({ sv: U.sv, tp: U.tp });
+  return `<button class="mic" id="mic" data-a="mic">🎤<span>Reservar hablando<small>Decí: “lavado completo mañana a las 9”</small></span></button>
+  <div class="sec"><h2><i>1</i>¿Qué lavado querés?</h2><div class="list">${SV.map((s, i) => `<button class="opt${U.sv === i ? ' on' : ''}" data-a="sv" data-i="${i}"><div class="em">${s[3]}</div><div><b>${s[0]}</b><span>${s[1]}</span></div><em>${gs(s[2])}</em></button>`).join('')}</div></div>
+  <div class="sec"><h2><i>2</i>Tu vehículo</h2><div class="chips">${TP.map((t, i) => `<button class="chip${U.tp === i ? ' on' : ''}" data-a="tp" data-i="${i}">${t[0]}<small>${t[1] ? '+ ' + gs(t[1]) : 'Precio de lista'}</small></button>`).join('')}</div><input id="ex" maxlength="50" placeholder="Modelo y chapa (ej.: Toyota Vitz, ABC 123)" value="${esc(U.ex)}"></div>
+  <div class="sec"><h2><i>3</i>¿Qué día?</h2><div class="chips">${D.map((d, i) => `<button class="chip${U.d === i ? ' on' : ''}" data-a="dy" data-i="${i}">${d.lab}<small>${d.num}</small></button>`).join('')}</div></div>
+  <div class="sec"><h2><i>4</i>¿A qué hora lo traés?</h2>${U.d === null ? '<p class="hint">Elegí primero el día para ver los horarios libres.</p>' : `<div class="grid">${turnos(U.d).map((s, i) => `<button class="slot${U.h === i ? ' on' : ''}" data-a="hr" data-i="${i}"${s.off ? ' disabled' : ''}>${s.t}</button>`).join('')}</div>`}</div>
+  <div class="sec"><h2><i>5</i>Tu nombre</h2><input id="nm" maxlength="40" placeholder="¿A nombre de quién?" value="${esc(U.nm)}"></div>
+  ${vNota()}<div class="bot"><div class="sum">${ok ? SV[U.sv][0] + ' · ' + D[U.d].lab + ' ' + turnos(U.d)[U.h].t + ' h · ' + gs(tot) : 'Elegí lavado, día y hora'}</div><button class="go${ok ? '' : ' off'}" data-a="res">Reservar y avisar por WhatsApp</button></div>`;
+}
+function vSeguir() {
+  const a = U.mio || A[3], e = Math.min(a.e, 4);
+  return `<div class="card"><span class="tag">${U.mio ? 'TU VEHÍCULO' : 'EJEMPLO · ASÍ LO VE TU CLIENTE'}</span><h3>${esc(a.v)}</h3><div class="sub">${SV[a.sv][0]} · turno de las ${a.h} h · ${gs(precio(a))}</div>
+  <div class="steps">${ST.slice(0, 5).map((s, i) => `<div class="stp ${i < e || a.e === 5 ? 'done' : i === e ? 'now' : ''}"><i>${i < e || a.e === 5 ? '✓' : i + 1}</i><div><b>${s}</b>${i === e && a.e < 5 ? `<span>${SD[i]}</span>` : ''}</div></div>`).join('')}</div></div>
+  <p class="tip" style="padding:0 20px">Pasá a la pantalla <b>Playa</b> y avanzá este vehículo: vas a ver cómo cambia acá.</p>
+  <div class="fid"><b>Tarjeta de lavados</b><p>Llevás 4 de 6. El sexto lavado es gratis.</p><div class="dots">${[0, 1, 2, 3, 4, 5].map((i) => `<i class="${i < 4 ? 'f' : i === 5 ? 'g' : ''}">${i < 4 ? '🚗' : i === 5 ? '🎁' : ''}</i>`).join('')}</div></div>${vNota()}`;
+}
+function vPlaya() {
+  const act = A.filter((a) => a.e < 5 && a.hoy !== false).sort((x, y) => y.e - x.e), fin = A.filter((a) => a.e === 5);
+  return `<p class="tip">Así lo usa el encargado: un toque y el cliente se entera.</p><div class="grp">En playa ahora · ${act.length}</div>
+  ${act.map((a) => `<div class="car e${a.e}"><div class="r"><div><b>${esc(a.c)}${a === U.mio ? ' · tu reserva' : ''}</b><div class="v">${esc(a.v)}</div><div class="v">${SV[a.sv][3]} ${SV[a.sv][0]} · ${gs(precio(a))}</div></div><div class="h">${a.h}</div></div><span class="pill">${ST[a.e]}</span>
+  ${a.e === 4 ? `<div class="two"><button class="nx w" data-a="avi" data-i="${A.indexOf(a)}">Avisar por WhatsApp</button><button class="nx" data-a="sig" data-i="${A.indexOf(a)}">Entregado y cobrado</button></div>` : `<button class="nx" data-a="sig" data-i="${A.indexOf(a)}">Pasar a: ${ST[a.e + 1]}</button>`}</div>`).join('') || '<p class="hint" style="padding:0 16px">No hay vehículos en playa.</p>'}
+  <div class="grp">Entregados hoy · ${fin.length}</div>${fin.map((a) => `<div class="car"><div class="r"><div><b>${esc(a.c)}</b><div class="v">${esc(a.v)} · ${SV[a.sv][0]}</div></div><div class="h">${gs(precio(a))}</div></div></div>`).join('')}${vNota()}`;
+}
+function vDueno() {
+  const hoy = A.filter((a) => a.hoy !== false), fin = hoy.filter((a) => a.e === 5), cob = fin.reduce((s, a) => s + precio(a), 0), pend = hoy.filter((a) => a.e < 5).reduce((s, a) => s + precio(a), 0);
+  const cnt = SV.map((s, i) => [s[0], hoy.filter((a) => a.sv === i).length]).filter((x) => x[1]).sort((x, y) => y[1] - x[1]), mx = cnt.length ? cnt[0][1] : 1;
+  const prox = A.filter((a) => a.e === 0);
+  return `<p class="tip">Lo que ve el dueño desde su celular, esté donde esté.</p><div class="kp"><div class="k big"><span>Caja de hoy</span><b>${gs(cob)}</b><small>Por cobrar en playa: ${gs(pend)}</small></div>
+  <div class="k"><span>Vehículos hoy</span><b>${hoy.length}</b><small>${fin.length} entregados</small></div><div class="k"><span>En playa ahora</span><b>${hoy.filter((a) => a.e > 0 && a.e < 5).length}</b><small>${((n) => n === 1 ? '1 listo' : n + ' listos')(hoy.filter((a) => a.e === 4).length)} para retirar</small></div>
+  <div class="k"><span>Ticket promedio</span><b>${fin.length ? gs(Math.round(cob / fin.length / 1000) * 1000).replace('Gs. ', '') : '0'}</b><small>guaraníes por vehículo</small></div><div class="k"><span>Reservas online</span><b>${A.filter((a) => a.e === 0).length}</b><small>todavía por llegar</small></div></div>
+  <div class="card"><h3>Lo más pedido hoy</h3><div class="bar">${cnt.map((x) => `<div style="margin-top:12px"><span>${x[0]}</span><span>${x[1]}</span></div><u><s style="width:${x[1] / mx * 100}%"></s></u>`).join('')}</div></div>
+  <div class="card"><h3>Próximos turnos</h3>${prox.map((a) => `<div class="row"><div><b>${a.dia && a.hoy === false ? a.dia + ' ' : ''}${a.h}</b> · ${esc(a.c)}<br><span>${esc(a.v)}</span></div><div>${SV[a.sv][0]}</div></div>`).join('') || '<p class="hint">Sin reservas pendientes.</p>'}</div>
+  <div class="card"><h3>Clientes frecuentes</h3><div class="row"><div>Marcos R. <span>· Hilux</span></div><b>12 lavados</b></div><div class="row"><div>Laura G. <span>· Picanto</span></div><b>9 lavados</b></div><div class="row"><div>Ana P. <span>· Tucson</span></div><b>7 lavados</b></div></div>${vNota()}`;
+}
+function vNota() {
+  return `<div class="note"><b>¿Tenés un lavadero?</b><br>Esto se arma con tu nombre, tus lavados y tus precios. Tus clientes reservan solos y vos ves la caja desde el celular.<a href="${wa('Hola David, probé la demo del lavadero y quiero una gratis para mi negocio.')}" target="_blank" rel="noopener">Pedí tu demo gratis</a></div><div class="pad"></div>`;
+}
+function guardar() { const n = $('#nm'), x = $('#ex'); if (n) U.nm = n.value; if (x) U.ex = x.value; }
+function pintar(arriba) {
+  const y = window.scrollY;
+  $('#app').innerHTML = `<div class="dbar"><span><b>Demo</b> · David Sanguina Tech</span><a href="${wa('Hola David, probé la demo del lavadero y quiero una para mi negocio.')}" target="_blank" rel="noopener">Quiero la mía</a></div>
+  <div class="hero"><a class="bk" href="../">‹ Todas las demos</a><h1>🚗 ${NEG}</h1><p>Un sistema, tres pantallas. Probalas todas.</p></div>
+  <div class="roles">${[['c', '👤 Cliente', 'reserva y sigue'], ['p', '🧽 Playa', 'maneja los turnos'], ['d', '📊 Dueño', 've la caja']].map((r) => `<button class="${U.rol === r[0] ? 'on' : ''}" data-a="rol" data-r="${r[0]}">${r[1]}<small>${r[2]}</small></button>`).join('')}</div>
+  ${U.rol === 'c' ? `<div class="tabs"><button class="${U.tab === 'r' ? 'on' : ''}" data-a="tab" data-t="r">Reservar turno</button><button class="${U.tab === 's' ? 'on' : ''}" data-a="tab" data-t="s">Seguir mi vehículo</button></div>` + (U.tab === 'r' ? vReservar() : vSeguir()) : U.rol === 'p' ? vPlaya() : vDueno()}`;
+  window.scrollTo(0, arriba ? 0 : y);
+}
+function reservar() {
+  guardar();
+  if (U.sv === null || U.d === null || U.h === null) return aviso('Te falta elegir lavado, día y hora.');
+  if (!U.nm.trim()) { $('#nm').focus(); return aviso('Escribí tu nombre para reservar.'); }
+  const d = D[U.d], t = turnos(U.d)[U.h].t, a = { h: t, c: U.nm.trim(), v: U.ex.trim() || 'Vehículo sin datos', sv: U.sv, tp: U.tp, e: 0, hoy: d.off === 0, dia: d.lab };
+  A.push(a); U.mio = a;
+  const l = ['🚗 *Reserva · ' + NEG + '*', '• ' + SV[a.sv][0] + ' (' + SV[a.sv][1] + ') — ' + gs(precio(a)), '• ' + DN[d.w] + ' ' + d.num + ' a las ' + t + ' h'];
+  if (U.ex.trim()) l.push('• ' + U.ex.trim());
+  l.push('👤 ' + a.c, '', '_Enviado desde la reserva online_');
+  window.open(wa(l.join('\n')), '_blank', 'noopener');
+  U.tab = 's'; U.sv = null; U.h = null; pintar(true); aviso('Reserva hecha. Mirá cómo la ve la playa en la otra pantalla.');
+}
+const NUM = { una: 1, dos: 2, tres: 3, cuatro: 4, cinco: 5, seis: 6, siete: 7, ocho: 8, nueve: 9, diez: 10, once: 11, doce: 12 };
+function oir(txt) {
+  guardar();
+  const x = nrm(txt).replace(/\ba las? (una|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|once|doce)\b/g, (m, w) => 'a las ' + NUM[w]);
+  const got = []; let hit = false;
+  SV.forEach((s, i) => { if (s[4].some((k) => x.includes(k))) { U.sv = i; hit = true; } });
+  if (/camioneta|suv|4x4/.test(x)) { U.tp = 1; hit = true; }
+  if (U.sv !== null) got.push(SV[U.sv][0]);
+  const am = /(a|de|por) la manana/.test(x), y = x.replace(/(a|de|por) la manana/g, '');
+  let di = -1;
+  if (y.includes('pasado manana')) di = D.findIndex((d) => d.off === 2); else if (y.includes('manana')) di = D.findIndex((d) => d.off === 1); else if (y.includes('hoy')) di = D.findIndex((d) => d.off === 0);
+  ['domingo', 'lunes', 'martes', 'miercoles', 'jueves', 'viernes', 'sabado'].forEach((n, w) => { if (y.includes(n)) di = D.findIndex((d) => d.w === w); });
+  if (di >= 0) { U.d = di; U.h = null; hit = true; }
+  const m = x.match(/(\d{1,2})(?:[:.h ]{1,2}(\d{2}))?/);
+  if (m) {
+    hit = true; if (U.d === null) U.d = 0;
+    let h = +m[1]; const mi = m[2] ? +m[2] : (x.includes('y media') ? 30 : 0);
+    if (!am && h < 12 && (/tarde|noche/.test(x) || h < 7)) h += 12;
+    const sl = turnos(U.d), i = sl.findIndex((s) => s.m === h * 60 + mi);
+    if (i >= 0 && !sl[i].off) U.h = i; else { U.h = null; got.push('ese horario no está libre, elegí otro'); }
+  }
+  if (U.d !== null) got.push(D[U.d].lab + (U.h !== null ? ' ' + turnos(U.d)[U.h].t + ' h' : ''));
+  U.rol = 'c'; U.tab = 'r'; pintar();
+  const r = hit && got.length ? 'Entendí: ' + got.join(' · ') : 'No te entendí: “' + txt + '”. Probá de nuevo.';
+  aviso(r); decir(hit && U.sv !== null && U.h !== null ? 'Listo. ' + SV[U.sv][0] + ', ' + D[U.d].lab.toLowerCase() + ' a las ' + turnos(U.d)[U.h].t + '. ¿A nombre de quién?' : hit ? 'Anotado. Decime qué más.' : 'No te entendí. Probá de nuevo.');
+}
+function decir(t) { try { if (!window.speechSynthesis) return; const u = new SpeechSynthesisUtterance(t); u.lang = 'es-US'; u.rate = 1.05; speechSynthesis.cancel(); speechSynthesis.speak(u); } catch (e) {} }
+function escuchar() {
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SR) return aviso('Este navegador no permite reservar por voz. Abrí el link en Chrome.');
+  const r = new SR(); r.lang = 'es-PY'; r.interimResults = false; r.maxAlternatives = 1;
+  $('#mic').classList.add('on'); aviso('Te escucho…');
+  r.onresult = (e) => oir(e.results[0][0].transcript);
+  r.onerror = () => aviso('No pude escucharte. Revisá el permiso del micrófono.');
+  r.onend = () => { const b = $('#mic'); if (b) b.classList.remove('on'); };
+  r.start();
+}
+document.addEventListener('click', (e) => {
+  const t = e.target.closest('[data-a]'); if (!t) return; const a = t.dataset.a, i = +t.dataset.i; guardar();
+  if (a === 'rol') { U.rol = t.dataset.r; pintar(true); }
+  else if (a === 'tab') { U.tab = t.dataset.t; pintar(true); }
+  else if (a === 'sv') { U.sv = i; pintar(); } else if (a === 'tp') { U.tp = i; pintar(); } else if (a === 'dy') { U.d = i; U.h = null; pintar(); } else if (a === 'hr') { U.h = i; pintar(); }
+  else if (a === 'res') reservar(); else if (a === 'mic') escuchar();
+  else if (a === 'sig') { A[i].e++; pintar(); aviso(A[i].e === 5 ? 'Cobrado: se sumó a la caja del dueño.' : A[i].c + ': ' + ST[A[i].e]); }
+  else if (a === 'avi') { window.open(wa('Hola ' + A[i].c + ' 👋 Tu ' + A[i].v.split(' · ')[0] + ' ya está listo para retirar en ' + NEG + '. Total: ' + gs(precio(A[i])) + '. ¡Te esperamos!'), '_blank', 'noopener'); aviso('Se abrió WhatsApp con el aviso para el cliente.'); }
+});
+pintar(true);
+window.oir = oir; window.__A = A;
+</script>
+</body>
+</html>
