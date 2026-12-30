@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Lic. Sofía Benítez · Nutricionista · Demo de David Sanguina Tech</title>
+<meta name="description" content="Sistema para nutricionistas: el paciente reserva y sigue su plan del día, y la profesional ve su agenda y cómo viene cada paciente.">
+<meta name="theme-color" content="#052e1f">
+<meta property="og:title" content="Sistema para nutricionistas · Probá las dos pantallas">
+<meta property="og:description" content="Turnos online, plan del día para el paciente y panel para la profesional.">
+<meta property="og:image" content="https://davidsanguina.netlify.app/og-image.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%2316a34a'/%3E%3Ctext x='32' y='45' font-size='34' text-anchor='middle'%3E%F0%9F%A5%97%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+:root{--c1:#16a34a;--c2:#0d9488;--ink:#0c2a1c;--mut:#64748b;--bg:#f1f8f3;--so:Sora,Inter,system-ui,sans-serif}
+html{background:#052e1f}
+body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg);max-width:480px;margin:0 auto;min-height:100vh;min-height:100dvh;position:relative}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{font-family:var(--so)}
+.dbar{background:#052e1f;color:#cbd5e1;font-size:12.5px;padding:9px 14px;display:flex;gap:8px;align-items:center;justify-content:space-between}
+.dbar b{color:#fff}
+.dbar a{color:#4ade80;font-weight:700;white-space:nowrap}
+.hero{background:linear-gradient(140deg,#052e1f,#0f5132 55%,#0d9488);color:#fff;padding:16px 18px 62px;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;right:-70px;top:-70px;width:240px;height:240px;border-radius:50%;background:radial-gradient(circle,rgba(190,242,100,.5),transparent 70%)}
+.hero>*{position:relative;z-index:1}
+.bk{display:inline-block;font-size:13px;font-weight:700;background:rgba(255,255,255,.16);padding:6px 12px;border-radius:99px}
+.who{display:flex;gap:14px;align-items:center;margin-top:16px}
+.who .av{width:62px;height:62px;border-radius:50%;background:#dcfce7;display:grid;place-items:center;font-size:32px;flex:none;border:3px solid rgba(255,255,255,.5)}
+.hero h1{font-size:23px;font-weight:800;letter-spacing:-.6px}
+.hero p{color:#bbf7d0;font-size:14px;margin-top:3px}
+.roles{position:sticky;top:0;z-index:30;margin:-44px 14px 0;background:#fff;border-radius:20px;padding:6px;display:grid;grid-template-columns:1fr 1fr;gap:4px;box-shadow:0 12px 30px rgba(5,46,31,.22)}
+.roles button{padding:11px 4px;border-radius:15px;font-weight:700;font-size:14px;color:var(--mut)}
+.roles button small{display:block;font-weight:500;font-size:11.5px;margin-top:1px}
+.roles button.on{background:linear-gradient(135deg,var(--c1),var(--c2));color:#fff}
+.tip{text-align:center;font-size:12.5px;color:var(--mut);margin-top:12px;padding:0 20px}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 16px 0}
+.tabs button{padding:11px;border-radius:14px;background:#fff;font-weight:700;font-size:13.5px;box-shadow:0 2px 8px rgba(15,23,42,.06)}
+.tabs button.on{background:var(--ink);color:#fff}
+.sec{padding:20px 16px 0}
+.sec h2{font-size:16.5px;font-weight:700;letter-spacing:-.3px;display:flex;gap:9px;align-items:center}
+.sec h2 i{font-style:normal;width:26px;height:26px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font:700 12px var(--so)}
+.mic{margin:16px 16px 0;display:flex;gap:10px;align-items:center;background:#fff;padding:12px 16px;border-radius:16px;font-weight:700;font-size:14.5px;width:calc(100% - 32px);text-align:left;box-shadow:0 3px 12px rgba(15,23,42,.07);border:2px dashed #86efac}
+.mic small{display:block;font-weight:500;color:var(--mut);font-size:12px;margin-top:1px}
+.mic.on{border-color:#f59e0b;border-style:solid}
+.list{display:flex;flex-direction:column;gap:9px;margin-top:12px}
+.opt{display:flex;gap:12px;align-items:center;background:#fff;border:2px solid transparent;border-radius:18px;padding:11px;box-shadow:0 3px 12px rgba(15,23,42,.06);text-align:left;width:100%}
+.opt .em{width:48px;height:48px;border-radius:14px;background:#dcfce7;display:grid;place-items:center;font-size:25px;flex:none}
+.opt b{font-size:14.5px;display:block}
+.opt span{font-size:12.5px;color:var(--mut)}
+.opt em{margin-left:auto;font-style:normal;font-weight:800;font-size:13.5px;color:#15803d;white-space:nowrap}
+.opt.on{border-color:var(--c1)}
+.chips{display:flex;gap:8px;overflow-x:auto;margin-top:12px;padding-bottom:4px;scrollbar-width:none}
+.chips.wr{flex-wrap:wrap;overflow:visible}
+.chips::-webkit-scrollbar{display:none}
+.chip{padding:10px 14px;border-radius:14px;background:#fff;font-weight:600;font-size:13.5px;white-space:nowrap;box-shadow:0 2px 8px rgba(15,23,42,.06);text-align:center}
+.chip small{display:block;font-weight:500;color:var(--mut);font-size:11.5px}
+.chip.on{background:var(--c1);color:#fff}
+.chip.on small{color:#fff;opacity:.85}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}
+.slot{padding:11px 0;border-radius:12px;background:#fff;font-weight:700;font-size:13.5px;box-shadow:0 2px 8px rgba(15,23,42,.06)}
+.slot.on{background:var(--c1);color:#fff}
+.slot:disabled{background:#e2e8f0;color:#a3adbb;box-shadow:none;text-decoration:line-through}
+.hint{font-size:13px;color:var(--mut);margin-top:12px}
+input{width:100%;font:inherit;font-size:16px;border:1.5px solid #d5e5da;border-radius:14px;padding:13px;background:#fff;color:var(--ink);outline:none;margin-top:10px}
+input:focus{border-color:var(--c1)}
+.card{margin:16px 16px 0;background:#fff;border-radius:22px;padding:18px;box-shadow:0 6px 20px rgba(15,23,42,.08)}
+.card h3{font-size:17px;font-weight:800;letter-spacing:-.3px}
+.card .sub{font-size:13px;color:var(--mut);margin-top:3px}
+.ring{display:flex;gap:16px;align-items:center}
+.ring svg{width:92px;height:92px;flex:none}
+.ring b{font:800 22px var(--so);display:block;letter-spacing:-.5px}
+.ring span{font-size:13px;color:var(--mut)}
+.meal{display:flex;gap:12px;align-items:center;background:#fff;border-radius:18px;padding:12px;margin:9px 16px 0;box-shadow:0 3px 12px rgba(15,23,42,.06);width:calc(100% - 32px);text-align:left}
+.meal .em{width:46px;height:46px;border-radius:14px;background:#dcfce7;display:grid;place-items:center;font-size:24px;flex:none}
+.meal .tx{flex:1;min-width:0}
+.meal small{font-size:11.5px;font-weight:700;color:#15803d;letter-spacing:.4px}
+.meal b{font-size:14px;display:block;margin-top:1px}
+.meal span{font-size:12.5px;color:var(--mut)}
+.meal i{font-style:normal;width:30px;height:30px;border-radius:50%;border:2.5px solid #cbd5e1;display:grid;place-items:center;font-size:15px;color:transparent;flex:none}
+.meal.ok{background:#f0fdf4}
+.meal.ok i{background:var(--c1);border-color:var(--c1);color:#fff}
+.meal.ok b{text-decoration:line-through;color:#64748b}
+.agua{display:flex;gap:7px;margin-top:12px}
+.agua button{flex:1;aspect-ratio:1;border-radius:12px;background:#e0f2fe;font-size:17px;opacity:.35}
+.agua button.on{opacity:1;background:#bae6fd}
+.prox{margin:16px 16px 0;border-radius:22px;padding:18px;color:#fff;background:linear-gradient(135deg,#0f5132,#0d9488)}
+.prox b{font:700 16px var(--so)}
+.prox p{font-size:13.5px;color:#ccfbf1;margin-top:4px;line-height:1.45}
+.btn{display:block;width:100%;margin-top:12px;padding:13px;border-radius:14px;background:var(--ink);color:#fff;font-weight:700;font-size:14.5px;text-align:center}
+.btn.w{background:#25d366;color:#052e16}
+.btn.s{background:#eef2f6;color:var(--ink);padding:10px;font-size:13px;margin-top:10px}
+.grp{padding:18px 16px 0;font:700 13px Inter;letter-spacing:1px;color:var(--mut);text-transform:uppercase}
+.pa{margin:10px 16px 0;background:#fff;border-radius:20px;padding:14px;box-shadow:0 4px 14px rgba(15,23,42,.07);border-left:6px solid #86efac}
+.pa.p{border-color:#fbbf24}
+.pa .r{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.pa b{font-size:15.5px}
+.pa .v{font-size:13px;color:var(--mut);margin-top:2px}
+.pa .h{font:800 15px var(--so);white-space:nowrap}
+.pill{display:inline-block;font-size:11.5px;font-weight:700;padding:4px 10px;border-radius:99px;margin-top:8px;background:#dcfce7;color:#15803d}
+.p .pill{background:#fef3c7;color:#b45309}
+.kp{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 16px 0}
+.k{background:#fff;border-radius:20px;padding:16px;box-shadow:0 4px 14px rgba(15,23,42,.07)}
+.k span{font-size:12.5px;color:var(--mut);font-weight:600}
+.k b{display:block;font:800 25px var(--so);letter-spacing:-.8px;margin-top:4px}
+.k small{font-size:12px;color:var(--mut);display:block;margin-top:2px}
+.k.big{grid-column:1/3;background:linear-gradient(135deg,#052e1f,#0f5132);color:#fff}
+.k.big span{color:#86efac}
+.k.big b{font-size:33px}
+.k.big small{color:#bbf7d0}
+.bar div{display:flex;justify-content:space-between;font-size:13.5px;font-weight:600;margin-top:13px}
+.bar u{display:block;height:9px;border-radius:9px;background:#e2e8f0;margin-top:5px;overflow:hidden;text-decoration:none}
+.bar u s{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,var(--c1),var(--c2))}
+.bar u s.lo{background:#f59e0b}
+.row{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:11px 0;border-bottom:1px solid #f1f5f9;font-size:14px}
+.row:last-child{border:0}
+.row span{color:var(--mut);font-size:12.5px}
+.row button{background:#25d366;color:#052e16;font-weight:700;font-size:12.5px;padding:8px 12px;border-radius:99px;white-space:nowrap}
+.note{margin:22px 16px 0;padding:16px;border-radius:20px;background:#052e1f;color:#cbd5e1;font-size:13.5px;line-height:1.5}
+.note b{color:#fff;font-family:var(--so)}
+.note a{display:block;margin-top:12px;background:#25d366;color:#052e16;text-align:center;padding:13px;border-radius:14px;font-weight:800}
+.note small{display:block;margin-top:10px;font-size:11.5px;color:#94a3b8}
+.pad{height:120px}
+.bot{position:fixed;left:50%;transform:translateX(-50%);bottom:12px;width:calc(100% - 24px);max-width:456px;z-index:20;background:#fff;border-radius:20px;padding:10px;box-shadow:0 14px 40px rgba(15,23,42,.25)}
+.bot .sum{font-size:12.5px;color:var(--mut);padding:2px 6px 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.go{width:100%;background:#16a34a;color:#fff;border-radius:14px;padding:15px;font-weight:800;font-size:15.5px}
+.go.off{background:#cbd5e1;color:#64748b}
+.toast{position:fixed;left:50%;bottom:112px;transform:translateX(-50%) translateY(20px);background:#0f172a;color:#fff;font-weight:600;font-size:13.5px;padding:11px 16px;border-radius:14px;opacity:0;transition:.3s;pointer-events:none;z-index:50;max-width:88%;text-align:center}
+.toast.on{opacity:1;transform:translateX(-50%)}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div class="toast" id="toast"></div>
+<script>
+const WA = '595961310421';
+const PRO = 'Lic. Sofía Benítez';
+const SV = [['Primera consulta', '60 min', 150000, '📋', ['primera', 'inicial', 'nueva']], ['Control y seguimiento', '30 min', 90000, '📈', ['control', 'seguimiento']], ['Plan para deportistas', '45 min', 180000, '🏃', ['deport', 'entrenamiento', 'gimnasio']], ['Plan familiar', '60 min', 200000, '👨‍👩‍👧', ['familia', 'familiar']]];
+const MOD = [['Presencial', 'En el consultorio'], ['Online', 'Por videollamada']];
+const OBJ = ['Comer más ordenado', 'Rendimiento deportivo', 'Aprender a planificar', 'Otro'];
+const PLAN = [['DESAYUNO · 7:30', 'Cocido con leche y pan integral', 'Con queso Paraguay y una fruta', '☕'], ['MEDIA MAÑANA · 10:00', 'Yogur con avena', 'Una fruta de estación', '🥣'], ['ALMUERZO · 12:30', 'Pollo al horno con ensalada', 'Arroz integral y verduras de hoja', '🍗'], ['MERIENDA · 16:30', 'Mate o tereré y un sándwich', 'Pan integral, huevo y tomate', '🥪'], ['CENA · 20:00', 'Tortilla de verduras', 'Ensalada fresca y una fruta', '🥗']];
+const COMPRA = ['Pan integral', 'Queso Paraguay', 'Yogur natural', 'Avena', 'Pechuga de pollo', 'Arroz integral', 'Huevos', 'Tomate, lechuga y zapallito', 'Frutas de estación', 'Yerba'];
+const AG = [
+  { h: '8:00', c: 'Marta G.', sv: 1, m: 0, ok: 1 }, { h: '9:00', c: 'Julio R.', sv: 2, m: 0, ok: 1 }, { h: '10:30', c: 'Paola S.', sv: 0, m: 1, ok: 0 },
+  { h: '15:00', c: 'Familia Duarte', sv: 3, m: 0, ok: 1 }, { h: '16:30', c: 'Andrés V.', sv: 1, m: 1, ok: 0 },
+];
+const ADH = [['Marta G.', 92], ['Julio R.', 85], ['Andrés V.', 64], ['Paola S.', 41]];
+const SIN = [['Lucía M.', 'Último control hace 38 días'], ['Carlos B.', 'Último control hace 45 días']];
+const U = { rol: 'c', tab: 'r', sv: null, mo: 0, ob: null, d: null, h: null, nm: '', done: [1, 1, 0, 0, 0], agua: 3, mio: null };
+const $ = (s) => document.querySelector(s);
+const gs = (n) => 'Gs. ' + String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const wa = (t) => 'https://wa.me/' + WA + '?text=' + encodeURIComponent(t);
+const nrm = (s) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+const aviso = (t) => { const e = $('#toast'); e.textContent = t; e.classList.add('on'); clearTimeout(aviso.t); aviso.t = setTimeout(() => e.classList.remove('on'), 3400); };
+const DN = ['Domingo', 'Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado'];
+const D = [];
+for (let o = 0; D.length < 7; o++) { const f = new Date(); f.setDate(f.getDate() + o); if (f.getDay() === 0) continue; D.push({ off: o, w: f.getDay(), num: f.getDate() + '/' + (f.getMonth() + 1), lab: o === 0 ? 'Hoy' : o === 1 ? 'Mañana' : DN[f.getDay()].slice(0, 3) }); }
+function turnos(di) {
+  const out = [], now = new Date(), nm = now.getHours() * 60 + now.getMinutes();
+  for (let m = 8 * 60, i = 0; m < 18 * 60; m += 30, i++) { if (m >= 12 * 60 && m < 14 * 60) continue; out.push({ m, t: Math.floor(m / 60) + ':' + String(m % 60).padStart(2, '0'), off: (di * 5 + i * 7 + 2) % 4 === 0 || (D[di].off === 0 && m <= nm + 30) }); }
+  return out;
+}
+const hechas = () => U.done.reduce((a, b) => a + b, 0);
+function vReservar() {
+  const ok = U.sv !== null && U.d !== null && U.h !== null;
+  return `<button class="mic" id="mic" data-a="mic">🎤<span>Reservar hablando<small>Decí: “control mañana a las 9”</small></span></button>
+  <div class="sec"><h2><i>1</i>¿Qué consulta necesitás?</h2><div class="list">${SV.map((s, i) => `<button class="opt${U.sv === i ? ' on' : ''}" data-a="sv" data-i="${i}"><div class="em">${s[3]}</div><div><b>${s[0]}</b><span>${s[1]}</span></div><em>${gs(s[2])}</em></button>`).join('')}</div></div>
+  <div class="sec"><h2><i>2</i>¿Cómo querés la consulta?</h2><div class="chips">${MOD.map((t, i) => `<button class="chip${U.mo === i ? ' on' : ''}" data-a="mo" data-i="${i}">${t[0]}<small>${t[1]}</small></button>`).join('')}</div></div>
+  <div class="sec"><h2><i>3</i>¿Qué día?</h2><div class="chips">${D.map((d, i) => `<button class="chip${U.d === i ? ' on' : ''}" data-a="dy" data-i="${i}">${d.lab}<small>${d.num}</small></button>`).join('')}</div></div>
+  <div class="sec"><h2><i>4</i>¿A qué hora?</h2>${U.d === null ? '<p class="hint">Elegí primero el día para ver los horarios libres.</p>' : `<div class="grid">${turnos(U.d).map((s, i) => `<button class="slot${U.h === i ? ' on' : ''}" data-a="hr" data-i="${i}"${s.off ? ' disabled' : ''}>${s.t}</button>`).join('')}</div>`}</div>
+  <div class="sec"><h2><i>5</i>Contame de vos</h2><input id="nm" maxlength="40" placeholder="Tu nombre" value="${esc(U.nm)}"><div class="chips wr">${OBJ.map((o, i) => `<button class="chip${U.ob === i ? ' on' : ''}" data-a="ob" data-i="${i}">${o}</button>`).join('')}</div></div>
+  ${vNota()}<div class="bot"><div class="sum">${ok ? SV[U.sv][0] + ' · ' + MOD[U.mo][0] + ' · ' + D[U.d].lab + ' ' + turnos(U.d)[U.h].t + ' h' : 'Elegí consulta, día y hora'}</div><button class="go${ok ? '' : ' off'}" data-a="res">Reservar por WhatsApp</button></div>`;
+}
+function vPlan() {
+  const n = hechas(), p = n / 5, c = 2 * Math.PI * 38;
+  return `<div class="card"><div class="ring"><svg viewBox="0 0 92 92"><circle cx="46" cy="46" r="38" fill="none" stroke="#e2e8f0" stroke-width="10"/><circle cx="46" cy="46" r="38" fill="none" stroke="#16a34a" stroke-width="10" stroke-linecap="round" stroke-dasharray="${c}" stroke-dashoffset="${c * (1 - p)}" transform="rotate(-90 46 46)"/><text x="46" y="53" text-anchor="middle" font-family="Sora,sans-serif" font-weight="800" font-size="22" fill="#0c2a1c">${n}/5</text></svg><div><b>${n === 5 ? '¡Día completo!' : 'Tu plan de hoy'}</b><span>${n === 5 ? 'Cumpliste todas las comidas.' : 'Tocá cada comida cuando la hagas. Tu nutricionista ve tu avance.'}</span></div></div></div>
+  ${PLAN.map((m, i) => `<button class="meal${U.done[i] ? ' ok' : ''}" data-a="ml" data-i="${i}"><div class="em">${m[3]}</div><div class="tx"><small>${m[0]}</small><b>${m[1]}</b><span>${m[2]}</span></div><i>✓</i></button>`).join('')}
+  <div class="card"><h3>Agua de hoy</h3><div class="sub">${U.agua} de 8 vasos</div><div class="agua">${[0, 1, 2, 3, 4, 5, 6, 7].map((i) => `<button class="${i < U.agua ? 'on' : ''}" data-a="ag" data-i="${i}" aria-label="Vaso ${i + 1}">💧</button>`).join('')}</div></div>
+  <div class="card"><h3>Lista de compras de la semana</h3><div class="sub">${COMPRA.slice(0, 5).join(' · ')} y ${COMPRA.length - 5} más</div><button class="btn w" data-a="cmp">Mandarme la lista por WhatsApp</button></div>
+  <div class="prox"><b>Próximo control</b><p>${U.mio ? U.mio.dia + ' a las ' + U.mio.h + ' h · ' + MOD[U.mio.m][0] : 'Viernes a las 9:00 h · Presencial'}<br>Te llega un recordatorio por WhatsApp el día anterior.</p></div>
+  <p class="tip">Marcá una comida y pasá a la pantalla <b>Profesional</b>: vas a ver cómo le aparece.</p>${vNota()}`;
+}
+function vPro() {
+  const n = hechas(), mes = 4850000;
+  const hoy = AG.concat(U.mio && U.mio.hoy ? [U.mio] : []);
+  return `<p class="tip">Lo que ve la nutricionista en su celular al empezar el día.</p>
+  <div class="kp"><div class="k big"><span>Cobrado este mes</span><b>${gs(mes)}</b><small>41 consultas · 9 pacientes nuevos</small></div>
+  <div class="k"><span>Consultas hoy</span><b>${hoy.length}</b><small>${hoy.filter((a) => a.m === 1).length} online</small></div><div class="k"><span>Pacientes activos</span><b>36</b><small>con plan vigente</small></div></div>
+  <div class="card"><h3>Paciente de la demo</h3><div class="sub">Lo que marcaste en “Mi plan”</div><div class="bar"><div><span>Comidas de hoy</span><span>${n} de 5</span></div><u><s style="width:${n * 20}%"></s></u><div><span>Agua</span><span>${U.agua} de 8 vasos</span></div><u><s style="width:${U.agua * 12.5}%"></s></u></div></div>
+  <div class="grp">Agenda de hoy · ${hoy.length}</div>
+  ${hoy.map((a, i) => `<div class="pa${a.ok ? '' : ' p'}"><div class="r"><div><b>${esc(a.c)}${a === U.mio ? ' · tu reserva' : ''}</b><div class="v">${SV[a.sv][3]} ${SV[a.sv][0]} · ${MOD[a.m][0]}</div></div><div class="h">${a.h}</div></div><span class="pill">${a.ok ? 'Confirmado' : 'Falta confirmar'}</span>${a.ok ? '' : `<button class="btn w" data-a="rec" data-i="${i}">Recordarle por WhatsApp</button>`}</div>`).join('')}
+  <div class="card"><h3>Cómo viene cada paciente</h3><div class="sub">Plan cumplido en la semana</div><div class="bar">${ADH.map((x) => `<div><span>${x[0]}</span><span>${x[1]} %</span></div><u><s class="${x[1] < 60 ? 'lo' : ''}" style="width:${x[1]}%"></s></u>`).join('')}</div></div>
+  <div class="card"><h3>Sin control hace más de 30 días</h3>${SIN.map((x, i) => `<div class="row"><div><b>${x[0]}</b><br><span>${x[1]}</span></div><button data-a="vol" data-i="${i}">Escribirle</button></div>`).join('')}</div>${vNota()}`;
+}
+function vNota() {
+  return `<div class="note"><b>¿Sos nutricionista?</b><br>Esto se arma con tu nombre, tus consultas y tus planes. Tus pacientes reservan solos y vos ves cómo viene cada uno.<a href="${wa('Hola David, probé la demo para nutricionistas y quiero una gratis para mi consultorio.')}" target="_blank" rel="noopener">Pedí tu demo gratis</a><small>Demo con datos de ejemplo. El plan de comidas es ilustrativo y no reemplaza una consulta profesional.</small></div><div class="pad"></div>`;
+}
+function guardar() { const n = $('#nm'); if (n) U.nm = n.value; }
+function pintar(arriba) {
+  const y = window.scrollY;
+  $('#app').innerHTML = `<div class="dbar"><span><b>Demo</b> · David Sanguina Tech</span><a href="${wa('Hola David, probé la demo para nutricionistas y quiero una para mi consultorio.')}" target="_blank" rel="noopener">Quiero la mía</a></div>
+  <div class="hero"><a class="bk" href="../">‹ Todas las demos</a><div class="who"><div class="av">🥗</div><div><h1>${PRO}</h1><p>Nutricionista · Consultorio y online</p></div></div></div>
+  <div class="roles">${[['c', '👤 Paciente', 'reserva y sigue su plan'], ['p', '🩺 Profesional', 'agenda y pacientes']].map((r) => `<button class="${U.rol === r[0] ? 'on' : ''}" data-a="rol" data-r="${r[0]}">${r[1]}<small>${r[2]}</small></button>`).join('')}</div>
+  ${U.rol === 'c' ? `<div class="tabs"><button class="${U.tab === 'r' ? 'on' : ''}" data-a="tab" data-t="r">Reservar consulta</button><button class="${U.tab === 's' ? 'on' : ''}" data-a="tab" data-t="s">Mi plan de hoy</button></div>` + (U.tab === 'r' ? vReservar() : vPlan()) : vPro()}`;
+  window.scrollTo(0, arriba ? 0 : y);
+}
+function reservar() {
+  guardar();
+  if (U.sv === null || U.d === null || U.h === null) return aviso('Te falta elegir consulta, día y hora.');
+  if (!U.nm.trim()) { $('#nm').focus(); return aviso('Escribí tu nombre para reservar.'); }
+  const d = D[U.d], t = turnos(U.d)[U.h].t, a = { h: t, c: U.nm.trim(), sv: U.sv, m: U.mo, ok: 1, hoy: d.off === 0, dia: d.off === 0 ? 'Hoy' : DN[d.w] + ' ' + d.num };
+  U.mio = a;
+  const l = ['🥗 *Reserva · ' + PRO + '*', '• ' + SV[a.sv][0] + ' (' + SV[a.sv][1] + ') — ' + gs(SV[a.sv][2]), '• ' + MOD[a.m][0], '• ' + DN[d.w] + ' ' + d.num + ' a las ' + t + ' h'];
+  if (U.ob !== null) l.push('• Objetivo: ' + OBJ[U.ob]);
+  l.push('👤 ' + a.c, '', '_Enviado desde la reserva online_');
+  window.open(wa(l.join('\n')), '_blank', 'noopener');
+  U.tab = 's'; U.sv = null; U.h = null; pintar(true); aviso('Reserva hecha. Así sigue tu paciente su plan.');
+}
+const NUM = { una: 1, dos: 2, tres: 3, cuatro: 4, cinco: 5, seis: 6, siete: 7, ocho: 8, nueve: 9, diez: 10, once: 11, doce: 12 };
+function oir(txt) {
+  guardar();
+  const x = nrm(txt).replace(/\ba las? (una|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|once|doce)\b/g, (m, w) => 'a las ' + NUM[w]);
+  const got = []; let hit = false;
+  SV.forEach((s, i) => { if (s[4].some((k) => x.includes(k))) { U.sv = i; hit = true; } });
+  if (/online|videollamada|virtual/.test(x)) { U.mo = 1; hit = true; } else if (/presencial|consultorio/.test(x)) { U.mo = 0; hit = true; }
+  if (U.sv !== null) got.push(SV[U.sv][0]);
+  const am = /(a|de|por) la manana/.test(x), y = x.replace(/(a|de|por) la manana/g, '');
+  let di = -1;
+  if (y.includes('pasado manana')) di = D.findIndex((d) => d.off === 2); else if (y.includes('manana')) di = D.findIndex((d) => d.off === 1); else if (y.includes('hoy')) di = D.findIndex((d) => d.off === 0);
+  ['domingo', 'lunes', 'martes', 'miercoles', 'jueves', 'viernes', 'sabado'].forEach((n, w) => { if (y.includes(n)) di = D.findIndex((d) => d.w === w); });
+  if (di >= 0) { U.d = di; U.h = null; hit = true; }
+  const m = x.match(/(\d{1,2})(?:[:.h ]{1,2}(\d{2}))?/);
+  if (m) {
+    hit = true; if (U.d === null) U.d = 0;
+    let h = +m[1]; const mi = m[2] ? +m[2] : (x.includes('y media') ? 30 : 0);
+    if (!am && h < 12 && (/tarde|noche/.test(x) || h < 8)) h += 12;
+    const sl = turnos(U.d), i = sl.findIndex((s) => s.m === h * 60 + mi);
+    if (i >= 0 && !sl[i].off) U.h = i; else { U.h = null; got.push('ese horario no está libre, elegí otro'); }
+  }
+  if (U.d !== null) got.push(D[U.d].lab + (U.h !== null ? ' ' + turnos(U.d)[U.h].t + ' h' : ''));
+  U.rol = 'c'; U.tab = 'r'; pintar();
+  aviso(hit && got.length ? 'Entendí: ' + got.join(' · ') : 'No te entendí: “' + txt + '”. Probá de nuevo.');
+  decir(hit && U.sv !== null && U.h !== null ? 'Listo. ' + SV[U.sv][0] + ', ' + D[U.d].lab.toLowerCase() + ' a las ' + turnos(U.d)[U.h].t + '. ¿A nombre de quién?' : hit ? 'Anotado. Decime qué más.' : 'No te entendí. Probá de nuevo.');
+}
+function decir(t) { try { if (!window.speechSynthesis) return; const u = new SpeechSynthesisUtterance(t); u.lang = 'es-US'; u.rate = 1.05; speechSynthesis.cancel(); speechSynthesis.speak(u); } catch (e) {} }
+function escuchar() {
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SR) return aviso('Este navegador no permite reservar por voz. Abrí el link en Chrome.');
+  const r = new SR(); r.lang = 'es-PY'; r.interimResults = false; r.maxAlternatives = 1;
+  $('#mic').classList.add('on'); aviso('Te escucho…');
+  r.onresult = (e) => oir(e.results[0][0].transcript);
+  r.onerror = () => aviso('No pude escucharte. Revisá el permiso del micrófono.');
+  r.onend = () => { const b = $('#mic'); if (b) b.classList.remove('on'); };
+  r.start();
+}
+document.addEventListener('click', (e) => {
+  const t = e.target.closest('[data-a]'); if (!t) return; const a = t.dataset.a, i = +t.dataset.i; guardar();
+  if (a === 'rol') { U.rol = t.dataset.r; pintar(true); }
+  else if (a === 'tab') { U.tab = t.dataset.t; pintar(true); }
+  else if (a === 'sv') { U.sv = i; pintar(); } else if (a === 'mo') { U.mo = i; pintar(); } else if (a === 'ob') { U.ob = U.ob === i ? null : i; pintar(); }
+  else if (a === 'dy') { U.d = i; U.h = null; pintar(); } else if (a === 'hr') { U.h = i; pintar(); }
+  else if (a === 'res') reservar(); else if (a === 'mic') escuchar();
+  else if (a === 'ml') { U.done[i] = U.done[i] ? 0 : 1; pintar(); if (hechas() === 5) aviso('¡Día completo! Tu nutricionista ya lo ve.'); }
+  else if (a === 'ag') { U.agua = U.agua === i + 1 ? i : i + 1; pintar(); }
+  else if (a === 'cmp') { window.open(wa('🛒 *Lista de compras de la semana*\n' + COMPRA.map((c) => '• ' + c).join('\n') + '\n\n_' + PRO + ' · Nutricionista_'), '_blank', 'noopener'); aviso('Se abrió WhatsApp con tu lista.'); }
+  else if (a === 'rec') { const p = AG[i]; window.open(wa('Hola ' + p.c + ' 👋 Te recuerdo tu consulta de hoy a las ' + p.h + ' h (' + MOD[p.m][0].toLowerCase() + '). ¿Me confirmás que venís? ' + PRO), '_blank', 'noopener'); p.ok = 1; pintar(); aviso('Se abrió WhatsApp con el recordatorio.'); }
+  else if (a === 'vol') { window.open(wa('Hola ' + SIN[i][0] + ' 👋 Hace un tiempo que no nos vemos. ¿Cómo venís con el plan? Si querés, agendamos un control esta semana. ' + PRO), '_blank', 'noopener'); aviso('Se abrió WhatsApp con el mensaje.'); }
+});
+pintar(true);
+window.oir = oir;
+</script>
+</body>
+</html>
