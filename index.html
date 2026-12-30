@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Demos para tu negocio · David Sanguina Tech</title>
+<meta name="description" content="Probá cómo quedaría tu negocio: agenda de turnos, catálogo con pedidos por WhatsApp y carta digital. Demo gratis con el nombre de tu negocio.">
+<meta name="theme-color" content="#070b16">
+<meta property="og:title" content="¿Cómo quedaría tu negocio? Probá las demos">
+<meta property="og:description" content="Agenda de turnos, catálogo con pedidos por WhatsApp y carta digital. Te armo una demo gratis con tu marca.">
+<meta property="og:image" content="https://davidsanguina.netlify.app/og-image.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%233b82f6'/%3E%3Ctext x='32' y='42' font-family='Arial' font-weight='800' font-size='26' fill='white' text-anchor='middle'%3EDS%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+:root{--c1:#3b82f6;--c2:#a855f7;--bg:#f6f7fb;--ink:#0f172a;--mut:#64748b;--so:Sora,Inter,system-ui,sans-serif}
+html{background:#070b16}
+body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg);max-width:480px;margin:0 auto;min-height:100vh;min-height:100dvh;position:relative}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{font-family:var(--so)}
+.hub{background:#070b16;color:#eef2ff;min-height:100vh;min-height:100dvh;padding:26px 18px 40px;position:relative;overflow:hidden}
+.hub:before{content:"";position:absolute;width:420px;height:420px;border-radius:50%;left:-160px;top:-160px;background:#1d4ed8;filter:blur(90px);opacity:.55}
+.hub:after{content:"";position:absolute;width:420px;height:420px;border-radius:50%;right:-200px;top:300px;background:#7c3aed;filter:blur(90px);opacity:.5}
+.hub>*{position:relative;z-index:1}
+.br{display:flex;gap:12px;align-items:center}
+.lg{width:46px;height:46px;border-radius:14px;background:linear-gradient(135deg,#22d3ee,#3b82f6 45%,#a855f7 75%,#ec4899);display:grid;place-items:center;font:800 18px var(--so);color:#fff}
+.br b{font:700 16px var(--so);display:block}
+.br span{font-size:12px;color:#94a3b8}
+.hub h1{font-size:31px;line-height:1.1;font-weight:800;letter-spacing:-1px;margin-top:28px}
+.hub h1 em{font-style:normal;background:linear-gradient(90deg,#22d3ee,#a855f7,#ec4899);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hub .lead{color:#cbd5e1;font-size:15.5px;line-height:1.5;margin-top:12px}
+.cards{display:flex;flex-direction:column;gap:12px;margin-top:24px}
+.card{display:flex;gap:14px;align-items:center;padding:14px;border-radius:22px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14)}
+.card .em{width:58px;height:58px;border-radius:18px;display:grid;place-items:center;font-size:30px;flex:none}
+.card b{font:700 16px var(--so);display:block;letter-spacing:-.2px}
+.card span{font-size:13px;color:#a5b4cb;display:block;margin-top:3px;line-height:1.35}
+.card i{margin-left:auto;font-style:normal;font-size:12px;font-weight:700;color:#0b1020;background:#fff;padding:8px 12px;border-radius:99px;white-space:nowrap}
+.offer{margin-top:24px;padding:20px;border-radius:24px;background:linear-gradient(135deg,rgba(34,211,238,.16),rgba(168,85,247,.2));border:1px solid rgba(255,255,255,.2)}
+.offer h2{font-size:20px;font-weight:800;letter-spacing:-.4px}
+.offer p{color:#dbe4ff;font-size:14.5px;line-height:1.5;margin-top:8px}
+.steps{display:flex;flex-direction:column;gap:9px;margin-top:14px}
+.steps div{display:flex;gap:10px;align-items:center;font-size:14px;color:#e2e8f0}
+.steps i{font-style:normal;width:26px;height:26px;border-radius:50%;background:#fff;color:#0b1020;display:grid;place-items:center;font:700 12px var(--so);flex:none}
+.wab{display:flex;justify-content:center;align-items:center;gap:8px;margin-top:16px;background:#25d366;color:#052e16;font:800 16px var(--so);padding:16px;border-radius:16px;width:100%;box-shadow:0 14px 30px rgba(37,211,102,.3)}
+.sm{display:block;text-align:center;margin-top:16px;font-size:13.5px;color:#a5b4fc;font-weight:600}
+.dbar{background:#070b16;color:#cbd5e1;font-size:12.5px;padding:9px 14px;display:flex;gap:8px;align-items:center;justify-content:space-between}
+.dbar b{color:#fff}
+.dbar a{color:#4ade80;font-weight:700;white-space:nowrap}
+.hero{background:linear-gradient(135deg,var(--c1),var(--c2));color:#fff;padding:18px 18px 24px;border-radius:0 0 28px 28px}
+.hero .bk{display:inline-block;font-size:13px;font-weight:700;background:rgba(255,255,255,.2);padding:6px 12px;border-radius:99px}
+.hero .em{font-size:40px;margin-top:14px}
+.hero h1{font-size:27px;font-weight:800;letter-spacing:-.7px;margin-top:4px}
+.hero p{opacity:.93;font-size:14.5px;margin-top:4px}
+.mic{margin-top:14px;display:flex;gap:10px;align-items:center;background:#fff;color:var(--ink);padding:11px 16px;border-radius:16px;font-weight:700;font-size:14.5px;width:100%;text-align:left}
+.mic small{display:block;font-weight:500;color:var(--mut);font-size:12px;margin-top:1px}
+.mic.on{outline:3px solid #fde047}
+.sec{padding:20px 16px 0}
+.sec h2{font-size:16.5px;font-weight:700;letter-spacing:-.3px;display:flex;gap:9px;align-items:center}
+.sec h2 i{font-style:normal;width:26px;height:26px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font:700 12px var(--so)}
+.list{display:flex;flex-direction:column;gap:9px;margin-top:12px}
+.opt{display:flex;gap:12px;align-items:center;background:#fff;border:2px solid transparent;border-radius:18px;padding:11px;box-shadow:0 3px 12px rgba(15,23,42,.06);text-align:left;width:100%}
+.opt .em{width:48px;height:48px;border-radius:14px;background:var(--bg);display:grid;place-items:center;font-size:25px;flex:none}
+.opt b{font-size:14.5px;display:block}
+.opt span{font-size:12.5px;color:var(--mut)}
+.opt em{margin-left:auto;font-style:normal;font-weight:800;font-size:13.5px;color:var(--c1);white-space:nowrap}
+.opt.on{border-color:var(--c1)}
+.chips{display:flex;gap:8px;overflow-x:auto;margin-top:12px;padding-bottom:4px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{padding:10px 14px;border-radius:14px;background:#fff;font-weight:600;font-size:13.5px;white-space:nowrap;box-shadow:0 2px 8px rgba(15,23,42,.06);border:2px solid transparent;text-align:center}
+.chip small{display:block;font-weight:500;color:var(--mut);font-size:11.5px}
+.chip.on{background:var(--c1);color:#fff}
+.chip.on small{color:#fff;opacity:.85}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}
+.slot{padding:11px 0;border-radius:12px;background:#fff;font-weight:700;font-size:13.5px;box-shadow:0 2px 8px rgba(15,23,42,.06)}
+.slot.on{background:var(--c1);color:#fff}
+.slot:disabled{background:#e9edf3;color:#a3adbb;box-shadow:none;text-decoration:line-through}
+.hint{font-size:13px;color:var(--mut);margin-top:12px}
+input{width:100%;font:inherit;font-size:16px;border:1.5px solid #e2e8f0;border-radius:14px;padding:13px;background:#fff;color:var(--ink);outline:none;margin-top:10px}
+input:focus{border-color:var(--c1)}
+.note{margin:22px 16px 0;padding:16px;border-radius:20px;background:#070b16;color:#cbd5e1;font-size:13.5px;line-height:1.5}
+.note b{color:#fff;font-family:var(--so)}
+.note a{display:block;margin-top:12px;background:#25d366;color:#052e16;text-align:center;padding:13px;border-radius:14px;font-weight:800}
+.pad{height:120px}
+.bot{position:fixed;left:50%;transform:translateX(-50%);bottom:12px;width:calc(100% - 24px);max-width:456px;z-index:20;background:#fff;border-radius:20px;padding:10px;box-shadow:0 14px 40px rgba(15,23,42,.25)}
+.bot .sum{font-size:12.5px;color:var(--mut);padding:2px 6px 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.go{width:100%;background:#16a34a;color:#fff;border-radius:14px;padding:15px;font-weight:800;font-size:15.5px}
+.go.off{background:#cbd5e1;color:#64748b}
+.cat{padding:18px 16px 4px;font:700 15.5px var(--so)}
+.it{display:flex;gap:12px;align-items:center;background:#fff;border-radius:16px;padding:10px;margin:8px 16px 0;box-shadow:0 3px 12px rgba(15,23,42,.06)}
+.it .em{width:50px;height:50px;border-radius:14px;background:var(--bg);display:grid;place-items:center;font-size:26px;flex:none}
+.it .tx{flex:1;min-width:0}
+.it b{font-size:14px;display:block}
+.it span{font-size:12px;color:var(--mut)}
+.it u{text-decoration:none;display:block;font-weight:800;font-size:13.5px;color:var(--c1);margin-top:2px}
+.add,.st button{width:34px;height:34px;border-radius:11px;background:var(--c1);color:#fff;font-size:21px;font-weight:700;display:grid;place-items:center;line-height:1;flex:none}
+.st{display:flex;align-items:center;gap:8px;font-weight:800;flex:none}
+.st .mn{background:#eef1f5;color:var(--ink)}
+.ped{margin:22px 16px 0;background:#fff;border-radius:20px;padding:16px;box-shadow:0 6px 20px rgba(15,23,42,.08)}
+.ped h3{font-size:17px;font-weight:800}
+.ln{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid #f1f5f9;font-size:14px}
+.tot{display:flex;justify-content:space-between;font:800 17px var(--so);padding:12px 0 2px}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.seg button{padding:11px;border-radius:12px;background:#eef1f5;font-weight:700;font-size:13.5px}
+.seg button.on{background:var(--ink);color:#fff}
+.toast{position:fixed;left:50%;bottom:110px;transform:translateX(-50%) translateY(20px);background:#0f172a;color:#fff;font-weight:600;font-size:13.5px;padding:11px 16px;border-radius:14px;opacity:0;transition:.3s;pointer-events:none;z-index:50;max-width:88%;text-align:center}
+.toast.on{opacity:1;transform:translateX(-50%)}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div class="toast" id="toast"></div>
+<script>
+const WA = '595961310421';
+const CARTA = 'https://davidsanguinatech-hash.github.io/tarjeta/carta/';
+const TARJ = 'https://davidsanguinatech-hash.github.io/tarjeta/';
+const R = {
+  salon: { t: 'turnos', n: 'Estudio Lila', tag: 'Peluquería y uñas · Reservá tu turno online', hub: 'Peluquería y uñas', hd: 'Agenda de turnos con profesional, día y hora', em: '💇‍♀️', c1: '#db2777', c2: '#7c3aed', bg: '#fdf2f8', tile: '#fce7f3', pro: 'Profesional', pros: ['Sin preferencia', 'Caro', 'Majo', 'Belén'], h: [9, 19, 30],
+    sv: [['Corte y peinado', '45 min', 60000, '✂️', ['corte', 'peinado']], ['Color completo', '2 h', 180000, '🎨', ['color', 'tintura', 'tinte']], ['Manicura semipermanente', '1 h', 70000, '💅', ['manicura', 'unas', 'semipermanente']], ['Pedicura spa', '1 h', 80000, '🦶', ['pedicura', 'pies']], ['Alisado', '2 h 30', 250000, '✨', ['alisado']]] },
+  consultorio: { t: 'turnos', n: 'Clínica Dental Sonrisa', tag: 'Odontología · Turnos online, también por voz', hub: 'Consultorio', hd: 'Turnos por especialidad, también hablando', em: '🦷', c1: '#0891b2', c2: '#2563eb', bg: '#ecfeff', tile: '#cffafe', pro: 'Profesional', pros: ['Sin preferencia', 'Dra. Benítez', 'Dr. Acosta'], h: [8, 18, 30],
+    sv: [['Consulta y diagnóstico', '30 min', 80000, '🩺', ['consulta', 'diagnostico', 'revision']], ['Limpieza dental', '45 min', 150000, '🪥', ['limpieza']], ['Blanqueamiento', '1 h', 450000, '✨', ['blanqueamiento']], ['Control de ortodoncia', '30 min', 120000, '😁', ['ortodoncia', 'brackets', 'control']], ['Urgencia', '30 min', 100000, '🚑', ['urgencia', 'dolor']]] },
+  gimnasio: { t: 'turnos', n: 'Pulso Gym', tag: 'Reservá tu clase · Cupos limitados', hub: 'Gimnasio', hd: 'Reserva de clases con cupos y profe', em: '🏋️', c1: '#ea580c', c2: '#dc2626', bg: '#fff7ed', tile: '#ffedd5', pro: 'Profe', pros: ['Cualquiera', 'Nico', 'Sofi', 'Dani'], h: [6, 21, 60],
+    sv: [['Clase de prueba', '1 h', 0, '🎟️', ['prueba', 'gratis']], ['Funcional', '1 h', 25000, '🔥', ['funcional']], ['Spinning', '45 min', 25000, '🚴', ['spinning', 'bici']], ['Zumba', '1 h', 20000, '💃', ['zumba', 'baile']], ['Musculación con profe', '1 h', 35000, '💪', ['musculacion', 'pesas']]] },
+  taller: { t: 'turnos', n: 'Taller El Pistón', tag: 'Mecánica general · Pedí tu turno sin llamar', hub: 'Taller mecánico', hd: 'Turnos con datos del vehículo', em: '🔧', c1: '#334155', c2: '#0f766e', bg: '#f1f5f9', tile: '#e2e8f0', pros: null, extra: 'Vehículo (marca, modelo y año)', h: [7, 17, 60],
+    sv: [['Cambio de aceite y filtro', '1 h', 180000, '🛢️', ['aceite', 'filtro']], ['Revisión de frenos', '1 h 30', 120000, '🛑', ['freno']], ['Diagnóstico por escáner', '45 min', 100000, '💻', ['diagnostico', 'escaner', 'scanner']], ['Alineación y balanceo', '1 h', 150000, '🛞', ['alineacion', 'balanceo']], ['Service completo', '4 h', 450000, '🧰', ['service', 'completo']]] },
+  ferreteria: { t: 'cat', n: 'Ferretería El Tornillo', tag: 'Pedí por WhatsApp y retirá o te lo llevamos', hub: 'Ferretería o tienda', hd: 'Catálogo con buscador y pedido por WhatsApp', em: '🛠️', c1: '#ca8a04', c2: '#b45309', bg: '#fefce8', tile: '#fef9c3',
+    cats: [['Herramientas', [['Taladro percutor 650 W', 'Con maletín', 385000, '🔩'], ['Juego de destornilladores', '8 piezas', 65000, '🪛'], ['Martillo carpintero', 'Mango de fibra', 48000, '🔨'], ['Cinta métrica 5 m', 'Con freno', 22000, '📏']]], ['Electricidad', [['Foco LED 12 W', 'Luz fría', 9000, '💡'], ['Cable 2,5 mm', 'Rollo de 100 m', 320000, '🔌'], ['Llave térmica 20 A', 'Unipolar', 28000, '⚡']]], ['Pinturas', [['Látex interior 18 L', 'Blanco mate', 290000, '🪣'], ['Rodillo con bandeja', '23 cm', 35000, '🖌️'], ['Cinta de papel', '48 mm x 50 m', 12000, '🎗️']]], ['Plomería', [['Canilla para cocina', 'Monocomando', 165000, '🚰'], ['Caño PVC 1/2', 'Barra de 6 m', 18000, '🧱'], ['Cinta teflón', 'Rollo', 3000, '🧵']]]] },
+};
+const ORD = ['salon', 'consultorio', 'gimnasio', 'taller', 'ferreteria'];
+const $ = (s) => document.querySelector(s);
+const gs = (n) => n ? 'Gs. ' + String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '.') : 'Gratis';
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const wa = (t) => 'https://wa.me/' + WA + '?text=' + encodeURIComponent(t);
+const nrm = (s) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+const toast = (t) => { const e = $('#toast'); e.textContent = t; e.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => e.classList.remove('on'), 3200); };
+const K = new URLSearchParams(location.search).get('r');
+const C = R[K];
+const S = { sv: null, pr: 0, d: null, h: null, cart: {}, modo: 'Retiro en el local', q: '' };
+const DN = ['Domingo', 'Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado'];
+const D = [];
+for (let o = 0; D.length < 7; o++) { const f = new Date(); f.setDate(f.getDate() + o); if (f.getDay() === 0) continue; D.push({ off: o, w: f.getDay(), num: f.getDate() + '/' + (f.getMonth() + 1), lab: o === 0 ? 'Hoy' : o === 1 ? 'Mañana' : DN[f.getDay()].slice(0, 3) }); }
+function slots(di) {
+  const out = [], now = new Date(), nm = now.getHours() * 60 + now.getMinutes();
+  for (let m = C.h[0] * 60, i = 0; m < C.h[1] * 60; m += C.h[2], i++) {
+    const busy = (di * 7 + i * 13 + K.length * 5) % 5 === 0;
+    const past = D[di].off === 0 && m <= nm + 30;
+    out.push({ m, t: Math.floor(m / 60) + ':' + String(m % 60).padStart(2, '0'), off: busy || past });
+  }
+  return out;
+}
+function hub() {
+  const msg = 'Hola David, vi las demos y quiero una gratis para mi negocio.';
+  return `<div class="hub"><a class="br" href="${TARJ}"><div class="lg">DS</div><div><b>David Sanguina Tech</b><span>Apps y webs a medida · Paraguay</span></div></a>
+  <h1>¿Cómo quedaría <em>tu negocio?</em></h1>
+  <p class="lead">Estas demos funcionan de verdad. Elegí la que se parece a tu rubro, probala desde el celular y mandate un pedido o un turno de prueba.</p>
+  <div class="cards">${ORD.map((k) => `<a class="card" href="?r=${k}"><div class="em" style="background:${R[k].tile}">${R[k].em}</div><div><b>${R[k].hub}</b><span>${R[k].hd}</span></div><i>Probar</i></a>`).join('')}
+  <a class="card" href="${CARTA}"><div class="em" style="background:#ffedd5">🍔</div><div><b>Restaurante o food park</b><span>Carta digital con QR por mesa y pedido por WhatsApp</span></div><i>Probar</i></a></div>
+  <div class="offer"><h2>Te armo una demo gratis con tu marca</h2><p>Con el nombre de tu negocio, tus servicios y tus precios. Si no te convence, no pagás nada.</p>
+  <div class="steps"><div><i>1</i>Me escribís y me contás qué hacés.</div><div><i>2</i>Te mando tu demo para que la pruebes.</div><div><i>3</i>Si te gusta, la dejamos funcionando.</div></div>
+  <a class="wab" href="${wa(msg)}" target="_blank" rel="noopener">Pedí tu demo gratis</a></div>
+  <a class="sm" href="${TARJ}">Ver mi tarjeta y todos los servicios ›</a></div>`;
+}
+function top() {
+  return `<div class="dbar"><span><b>Demo</b> · David Sanguina Tech</span><a href="${wa('Hola David, probé la demo de ' + C.hub.toLowerCase() + ' y quiero una para mi negocio.')}" target="_blank" rel="noopener">Quiero la mía</a></div>
+  <div class="hero"><a class="bk" href="./">‹ Todas las demos</a><div class="em">${C.em}</div><h1>${esc(C.n)}</h1><p>${esc(C.tag)}</p>${C.t === 'turnos' ? `<button class="mic" id="mic" data-a="mic">🎤<span>Pedir turno por voz<small>Decí: “${C.sv[1][4][0]} mañana a las 10”</small></span></button>` : ''}</div>`;
+}
+function note() {
+  return `<div class="note"><b>¿Tenés un negocio parecido?</b><br>Esto se arma con tu nombre, tus servicios y tus precios, y lo cambiás vos cuando quieras.<a href="${wa('Hola David, probé la demo de ' + C.hub.toLowerCase() + ' y quiero una gratis para mi negocio.')}" target="_blank" rel="noopener">Pedí tu demo gratis</a></div><div class="pad"></div>`;
+}
+function turnos() {
+  let n = 1;
+  return top() + `<div class="sec"><h2><i>${n++}</i>¿Qué necesitás?</h2><div class="list" id="sv"></div></div>
+  ${C.pros ? `<div class="sec"><h2><i>${n++}</i>${C.pro}</h2><div class="chips" id="pr"></div></div>` : ''}
+  <div class="sec"><h2><i>${n++}</i>¿Qué día?</h2><div class="chips" id="dy"></div></div>
+  <div class="sec"><h2><i>${n++}</i>¿A qué hora?</h2><div id="hr"></div></div>
+  <div class="sec"><h2><i>${n++}</i>Tus datos</h2><input id="nm" maxlength="40" placeholder="Tu nombre">${C.extra ? `<input id="ex" maxlength="60" placeholder="${C.extra}">` : ''}</div>
+  ${note()}<div class="bot"><div class="sum" id="sum"></div><button class="go" id="go" data-a="send">Confirmar por WhatsApp</button></div>`;
+}
+function pT() {
+  $('#sv').innerHTML = C.sv.map((s, i) => `<button class="opt${S.sv === i ? ' on' : ''}" data-a="sv" data-i="${i}"><div class="em">${s[3]}</div><div><b>${s[0]}</b><span>${s[1]}</span></div><em>${gs(s[2])}</em></button>`).join('');
+  if (C.pros) $('#pr').innerHTML = C.pros.map((p, i) => `<button class="chip${S.pr === i ? ' on' : ''}" data-a="pr" data-i="${i}">${p}</button>`).join('');
+  $('#dy').innerHTML = D.map((d, i) => `<button class="chip${S.d === i ? ' on' : ''}" data-a="dy" data-i="${i}">${d.lab}<small>${d.num}</small></button>`).join('');
+  $('#hr').innerHTML = S.d === null ? '<p class="hint">Elegí primero el día para ver los horarios libres.</p>' : `<div class="grid">${slots(S.d).map((s, i) => `<button class="slot${S.h === i ? ' on' : ''}" data-a="hr" data-i="${i}"${s.off ? ' disabled' : ''}>${s.t}</button>`).join('')}</div>`;
+  const ok = S.sv !== null && S.d !== null && S.h !== null;
+  $('#sum').textContent = ok ? C.sv[S.sv][0] + ' · ' + D[S.d].lab + ' ' + D[S.d].num + ' · ' + slots(S.d)[S.h].t + ' h' : 'Elegí servicio, día y hora';
+  $('#go').classList.toggle('off', !ok);
+}
+function sendT() {
+  if (S.sv === null || S.d === null || S.h === null) return toast('Te falta elegir servicio, día y hora.');
+  const nm = $('#nm').value.trim(); if (!nm) { $('#nm').focus(); return toast('Escribí tu nombre para reservar.'); }
+  const s = C.sv[S.sv], d = D[S.d], ex = C.extra ? $('#ex').value.trim() : '';
+  const l = ['📅 *Reserva · ' + C.n + '*', '• ' + s[0] + ' (' + s[1] + ') — ' + gs(s[2])];
+  if (C.pros && S.pr > 0) l.push('• ' + C.pro + ': ' + C.pros[S.pr]);
+  l.push('• ' + DN[d.w] + ' ' + d.num + ' a las ' + slots(S.d)[S.h].t + ' h');
+  if (ex) l.push('• ' + ex);
+  l.push('👤 ' + nm, '', '_Enviado desde la agenda online_');
+  window.open(wa(l.join('\n')), '_blank', 'noopener'); toast('Se abrió WhatsApp con tu reserva. Tocá enviar.');
+}
+const NUM = { una: 1, dos: 2, tres: 3, cuatro: 4, cinco: 5, seis: 6, siete: 7, ocho: 8, nueve: 9, diez: 10, once: 11, doce: 12 };
+function oir(txt) {
+  let x = nrm(txt).replace(/\ba las? (una|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|once|doce)\b/g, (m, w) => 'a las ' + NUM[w]);
+  const got = [];
+  C.sv.forEach((s, i) => { if (s[4].some((k) => x.includes(k))) S.sv = i; });
+  if (S.sv !== null) got.push(C.sv[S.sv][0]);
+  const am = /(a|de|por) la manana/.test(x), y = x.replace(/(a|de|por) la manana/g, '');
+  let di = -1;
+  if (y.includes('pasado manana')) di = D.findIndex((d) => d.off === 2); else if (y.includes('manana')) di = D.findIndex((d) => d.off === 1); else if (y.includes('hoy')) di = D.findIndex((d) => d.off === 0);
+  ['domingo', 'lunes', 'martes', 'miercoles', 'jueves', 'viernes', 'sabado'].forEach((n, w) => { if (y.includes(n)) di = D.findIndex((d) => d.w === w); });
+  if (di >= 0) { S.d = di; S.h = null; }
+  const m = x.match(/(\d{1,2})(?:[:.h ]{1,2}(\d{2}))?/);
+  if (m) {
+    if (S.d === null) S.d = 0;
+    let h = +m[1]; const mi = m[2] ? +m[2] : (x.includes('y media') ? 30 : 0);
+    if (!am && h < 12 && (/tarde|noche/.test(x) || h < C.h[0])) h += 12;
+    const sl = slots(S.d), i = sl.findIndex((s) => s.m === h * 60 + mi);
+    if (i >= 0 && !sl[i].off) S.h = i; else { S.h = null; got.push('ese horario no está libre, elegí otro'); }
+  }
+  if (S.d !== null) got.push(D[S.d].lab + (S.h !== null ? ' ' + slots(S.d)[S.h].t + ' h' : ''));
+  pT(); toast(got.length ? 'Entendí: ' + got.join(' · ') : 'No te entendí: “' + txt + '”. Probá de nuevo.');
+}
+function mic() {
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SR) return toast('Este navegador no permite pedir por voz. Probá con Chrome.');
+  const r = new SR(); r.lang = 'es-PY'; r.interimResults = false; r.maxAlternatives = 1;
+  const b = $('#mic'); b.classList.add('on'); toast('Te escucho…');
+  r.onresult = (e) => oir(e.results[0][0].transcript);
+  r.onerror = () => toast('No pude escucharte. Revisá el permiso del micrófono.');
+  r.onend = () => b.classList.remove('on');
+  r.start();
+}
+const flat = () => C.cats.flatMap((c) => c[1]);
+function cat() {
+  return top() + `<div class="sec"><input id="q" placeholder="🔎 Buscar producto" style="margin-top:0"></div><div id="ls"></div><div class="ped" id="ped"></div>${note()}<div class="bot"><div class="sum" id="sum"></div><button class="go" id="go" data-a="ver">Ver mi pedido</button></div>`;
+}
+function pC() {
+  let i = -1; const q = nrm(S.q);
+  $('#ls').innerHTML = C.cats.map((c) => { const rows = c[1].map((p) => { i++; if (q && !nrm(p[0] + ' ' + p[1]).includes(q)) return ''; const n = S.cart[i] || 0; return `<div class="it"><div class="em">${p[3]}</div><div class="tx"><b>${p[0]}</b><span>${p[1]}</span><u>${gs(p[2])}</u></div>${n ? `<div class="st"><button class="mn" data-a="dec" data-i="${i}">−</button>${n}<button data-a="inc" data-i="${i}">+</button></div>` : `<button class="add" data-a="inc" data-i="${i}">+</button>`}</div>`; }).join(''); return rows ? `<div class="cat">${c[0]}</div>${rows}` : ''; }).join('') || '<p class="hint" style="padding:0 16px">No encontramos ese producto.</p>';
+  const f = flat(); let n = 0, t = 0; const ln = [];
+  f.forEach((p, j) => { if (S.cart[j]) { n += S.cart[j]; t += S.cart[j] * p[2]; ln.push(`<div class="ln"><span>${S.cart[j]} × ${p[0]}</span><b>${gs(S.cart[j] * p[2])}</b></div>`); } });
+  const nm = $('#nm') ? $('#nm').value : '';
+  $('#ped').innerHTML = `<h3>Tu pedido</h3>${n ? ln.join('') + `<div class="tot"><span>Total</span><span>${gs(t)}</span></div><div class="seg">${['Retiro en el local', 'Envío a domicilio'].map((m) => `<button class="${S.modo === m ? 'on' : ''}" data-a="modo" data-m="${m}">${m}</button>`).join('')}</div><input id="nm" maxlength="40" placeholder="Tu nombre" value="${esc(nm)}"><button class="go" data-a="sendc" style="margin-top:12px">Enviar pedido por WhatsApp</button>` : '<p class="hint">Todavía no agregaste productos. Tocá el + de lo que necesites.</p>'}`;
+  $('#sum').textContent = n ? n + (n === 1 ? ' producto · ' : ' productos · ') + gs(t) : 'Agregá productos con el +';
+  $('#go').classList.toggle('off', !n);
+}
+function sendC() {
+  const nm = $('#nm').value.trim(); if (!nm) { $('#nm').focus(); return toast('Escribí tu nombre para enviar el pedido.'); }
+  const f = flat(); let t = 0; const l = ['🧾 *Pedido · ' + C.n + '*', '📍 ' + S.modo, '👤 ' + nm, ''];
+  f.forEach((p, j) => { if (S.cart[j]) { t += S.cart[j] * p[2]; l.push(S.cart[j] + ' × ' + p[0] + ' — ' + gs(S.cart[j] * p[2])); } });
+  l.push('', '*Total: ' + gs(t) + '*', '', '_Enviado desde el catálogo online_');
+  window.open(wa(l.join('\n')), '_blank', 'noopener'); toast('Se abrió WhatsApp con tu pedido. Tocá enviar.');
+}
+document.addEventListener('click', (e) => {
+  const t = e.target.closest('[data-a]'); if (!t) return; const a = t.dataset.a, i = +t.dataset.i;
+  if (a === 'sv') { S.sv = i; pT(); } else if (a === 'pr') { S.pr = i; pT(); } else if (a === 'dy') { S.d = i; S.h = null; pT(); } else if (a === 'hr') { S.h = i; pT(); }
+  else if (a === 'send') sendT(); else if (a === 'mic') mic();
+  else if (a === 'inc' || a === 'dec') { S.cart[i] = Math.max(0, (S.cart[i] || 0) + (a === 'inc' ? 1 : -1)); if (!S.cart[i]) delete S.cart[i]; pC(); }
+  else if (a === 'modo') { S.modo = t.dataset.m; pC(); } else if (a === 'ver') $('#ped').scrollIntoView({ behavior: 'smooth', block: 'center' }); else if (a === 'sendc') sendC();
+});
+document.addEventListener('input', (e) => { if (e.target.id === 'q') { S.q = e.target.value; pC(); } });
+if (!C) { $('#app').innerHTML = hub(); }
+else {
+  const st = document.documentElement.style; st.setProperty('--c1', C.c1); st.setProperty('--c2', C.c2); st.setProperty('--bg', C.bg);
+  document.title = C.n + ' · Demo de David Sanguina Tech';
+  if (C.t === 'turnos') { $('#app').innerHTML = turnos(); pT(); } else { $('#app').innerHTML = cat(); pC(); }
+}
+window.oir = oir;
+</script>
+</body>
+</html>
