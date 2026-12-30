@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Estudio Balance · Demo de David Sanguina Tech</title>
+<meta name="description" content="Sistema para estudios contables: portal donde cada cliente ve su contabilidad, carga guiada para asistentes y panel de control para la contadora.">
+<meta name="theme-color" content="#0c1a15">
+<meta property="og:title" content="Sistema para estudios contables · Probá las tres pantallas">
+<meta property="og:description" content="Portal del cliente, carga guiada con conciliación automática y panel de control para aprobar y publicar.">
+<meta property="og:image" content="https://davidsanguina.netlify.app/og-image.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b6e4f'/%3E%3Cpath d='M18 20h28M18 32h28M18 44h28M32 14v36' stroke='white' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+:root{--paper:#f4f6f2;--card:#fff;--ink:#14251e;--mut:#5c6b64;--line:#d5ddd6;--rule:#9cc5b0;--acc:#0b6e4f;--accs:#e3f1ea;--warn:#8a5200;--warns:#fbf0d9;--bad:#a4281b;--bads:#fbe7e4;--mono:"IBM Plex Mono",ui-monospace,Menlo,monospace}
+html{background:#0c1a15}
+body{font:16px/1.5 "IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--paper);max-width:1120px;margin:0 auto;min-height:100vh;min-height:100dvh}
+button,input,textarea{font:inherit;color:inherit}
+button{border:0;background:none;cursor:pointer}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+[hidden]{display:none!important}
+.n{font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+.dbar{background:#0c1a15;color:#c9d6cf;font-size:13px;padding:9px 16px;display:flex;gap:10px;align-items:center;justify-content:space-between}
+.dbar b{color:#fff;font-weight:600}
+.dbar a{color:#6ee7a8;font-weight:600;white-space:nowrap;text-decoration:none}
+.top{padding:18px 16px 0}
+.marca{display:flex;align-items:center;gap:12px}
+.marca svg{width:40px;height:40px;flex:none}
+.marca b{font-size:19px;font-weight:700;letter-spacing:-.2px;display:block;line-height:1.2}
+.marca span{font-size:13.5px;color:var(--mut)}
+.roles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:16px;border:1.5px solid var(--ink);border-radius:12px;overflow:hidden;background:var(--card)}
+.roles button{padding:10px 6px;text-align:center;min-height:58px;border-left:1.5px solid var(--ink);line-height:1.25}
+.roles button:first-child{border-left:0}
+.roles b{display:block;font-size:15px;font-weight:600}
+.roles span{display:block;font-size:12px;color:var(--mut)}
+.roles button[aria-pressed=true]{background:var(--ink);color:#fff}
+.roles button[aria-pressed=true] span{color:#b9c9c1}
+.ruta{margin-top:12px;display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13.5px;color:var(--mut);align-items:center}
+.ruta i{font-style:normal;display:inline-flex;align-items:center;gap:6px}
+.ruta i:before{content:"";width:14px;height:14px;border-radius:50%;border:1.5px solid var(--mut);flex:none}
+.ruta i.ok{color:var(--acc);font-weight:600}
+.ruta i.ok:before{background:var(--acc);border-color:var(--acc);box-shadow:inset 0 0 0 2.5px #fff}
+.ruta button{margin-left:auto;font-size:13.5px;text-decoration:underline;color:var(--mut);min-height:32px}
+main{padding:16px 16px 40px}
+h1{font-size:24px;line-height:1.2;font-weight:700;letter-spacing:-.4px}
+h2{font-size:16px;font-weight:600;margin-bottom:10px}
+.sub{color:var(--mut);font-size:14.5px;margin-top:4px}
+.cab{display:flex;gap:12px;align-items:flex-start;justify-content:space-between;margin-bottom:14px}
+.lang{display:flex;border:1.5px solid var(--line);border-radius:8px;overflow:hidden;flex:none;background:var(--card)}
+.lang button{padding:6px 10px;font-size:13px;font-weight:600;min-height:36px;color:var(--mut)}
+.lang button[aria-pressed=true]{background:var(--accs);color:var(--acc)}
+.g{display:grid;gap:14px;grid-template-columns:minmax(0,1fr);align-items:start}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;position:relative}
+.kp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;border-top:2px solid var(--rule)}
+.kp div{padding:10px 10px 10px 0;border-bottom:1px solid var(--line)}
+.kp div:nth-child(odd){border-right:1px solid var(--rule);padding-right:10px}
+.kp div:nth-child(even){padding-left:12px}
+.kp small{display:block;font-size:12.5px;color:var(--mut)}
+.kp .n{font-size:19px;font-weight:600;display:block;margin-top:1px}
+.kp em{font-style:normal;font-size:12px;color:var(--mut);font-family:"IBM Plex Sans",sans-serif;margin-left:3px}
+.trk{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:14px 0 6px;font-size:12.5px;color:var(--mut);text-align:center}
+.trk div{position:relative;padding-top:22px;line-height:1.25}
+.trk div:before{content:"";position:absolute;top:6px;left:0;right:0;height:3px;background:var(--line)}
+.trk div:after{content:"";position:absolute;top:0;left:50%;margin-left:-8px;width:16px;height:16px;border-radius:50%;background:var(--card);border:2px solid var(--line)}
+.trk div.h:before{background:var(--acc)}
+.trk div.h:after{background:var(--acc);border-color:var(--acc)}
+.trk div.a{color:var(--ink);font-weight:600}
+.trk div.a:after{box-shadow:0 0 0 4px var(--accs)}
+.sello{position:absolute;right:14px;top:12px;border:3px double var(--acc);color:var(--acc);font:600 12px var(--mono);letter-spacing:1.5px;padding:5px 9px;border-radius:4px;transform:rotate(-5deg);text-transform:uppercase;background:rgba(255,255,255,.7)}
+.bd{display:inline-block;font-size:12.5px;font-weight:600;padding:2px 9px;border-radius:99px;white-space:nowrap}
+.b-ok{background:var(--accs);color:var(--acc)}.b-w{background:var(--warns);color:var(--warn)}.b-b{background:var(--bads);color:var(--bad)}.b-n{background:#e8ece9;color:var(--mut)}
+.ls{list-style:none}
+.ls li{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);min-height:52px}
+.ls li:last-child{border-bottom:0;padding-bottom:0}
+.ls .t{flex:1;min-width:0;line-height:1.3;font-size:15px}
+.ls .t small{display:block;color:var(--mut);font-size:13px}
+.bt{font-weight:600;border-radius:10px;min-height:44px;padding:0 16px;font-size:15px;display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap}
+.bt.p{background:var(--acc);color:#fff}
+.bt.s{border:1.5px solid var(--line);background:var(--card)}
+.bt.sm{min-height:36px;padding:0 12px;font-size:13.5px}
+.bt[disabled]{opacity:.45;cursor:not-allowed}
+.chart{width:100%;height:auto;display:block}
+.lg{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13px;color:var(--mut);margin-top:6px}
+.lg span{white-space:nowrap}
+.dbar .x{display:none}
+.lg i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:baseline}
+.paso{border-left:3px solid var(--line);padding:2px 0 16px 16px;margin-left:13px;position:relative}
+.paso:last-child{padding-bottom:0;border-left-color:transparent}
+.paso .num{position:absolute;left:-15px;top:0;width:27px;height:27px;border-radius:50%;background:var(--card);border:2px solid var(--line);font:600 13px var(--mono);display:grid;place-items:center;color:var(--mut)}
+.paso.h{border-left-color:var(--acc)}
+.paso.h .num{background:var(--acc);border-color:var(--acc);color:#fff}
+.paso.a .num{border-color:var(--ink);color:var(--ink)}
+.paso h3{font-size:16px;font-weight:600;line-height:27px}
+.paso p{font-size:14.5px;color:var(--mut);margin:2px 0 10px}
+.paso.x h3{color:var(--mut)}
+.res{font-size:14.5px;background:var(--accs);color:#0a4d38;border-radius:8px;padding:8px 12px;margin-top:2px}
+details{font-size:14px;margin-top:10px}
+summary{cursor:pointer;color:var(--acc);font-weight:600;min-height:32px;display:flex;align-items:center}
+details p{margin:4px 0 0!important;color:var(--ink)!important}
+.bar{height:10px;border-radius:5px;background:#e8ece9;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--acc);border-radius:5px;transition:width .5s}
+.dif{border:1px solid var(--line);border-radius:10px;padding:12px;margin-top:10px;background:var(--paper)}
+.dif .l{display:flex;justify-content:space-between;gap:10px;font-size:15px;font-weight:600}
+.dif .s{font-size:14px;color:var(--mut);margin:4px 0 10px}
+.dif .s b{color:var(--ink);font-weight:600}
+.dif.ok{background:var(--accs);border-color:transparent}
+.dif.ok .s{margin-bottom:0;color:#0a4d38}
+.tb{width:100%;border-collapse:collapse;font-size:14.5px}
+.tb th{text-align:left;font-size:12.5px;font-weight:600;color:var(--mut);padding:0 8px 8px 0;border-bottom:2px solid var(--rule)}
+.tb td{padding:10px 8px 10px 0;border-bottom:1px solid var(--line);vertical-align:middle}
+.tb tr.sel td{background:var(--accs)}
+.tb tr.sel td:first-child{box-shadow:inset 3px 0 0 var(--acc);padding-left:10px}
+.tb td small{display:block;color:var(--mut);font-size:12.5px}
+.tb .bar{width:70px}
+.ck li:before{content:"";width:22px;height:22px;border-radius:50%;flex:none;background:var(--accs) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22'%3E%3Cpath d='M6 11.5l3.2 3.2L16 8' fill='none' stroke='%230b6e4f' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+.ck li.w:before{background:var(--warns) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22'%3E%3Cpath d='M11 6v6.5M11 15.6v.4' fill='none' stroke='%238a5200' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E")}
+textarea,.in{width:100%;border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--card);min-height:46px}
+.acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.nota{font-size:14px;color:var(--mut);margin-top:10px}
+.msg{font-size:14.5px;padding:9px 12px;border-radius:10px;background:var(--paper);margin-top:8px}
+.msg small{display:block;color:var(--mut);font-size:12.5px}
+.cta{margin-top:20px;background:var(--ink);color:#fff;border-radius:14px;padding:20px 16px}
+.cta h2{font-size:20px;margin-bottom:6px;font-weight:700}
+.cta p{color:#c9d6cf;font-size:15px}
+.cta a{display:flex;justify-content:center;align-items:center;margin-top:14px;background:#25d366;color:#052e16;font-weight:700;min-height:52px;border-radius:12px;text-decoration:none;font-size:16px}
+.cta small{display:block;margin-top:12px;color:#9fb1a8;font-size:13px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,16px);opacity:0;visibility:hidden;background:var(--ink);color:#fff;padding:11px 16px;border-radius:10px;font-size:14.5px;max-width:92vw;transition:transform .2s,opacity .2s,visibility 0s .2s;z-index:9;text-align:center}
+.toast.on{transform:translate(-50%,0);opacity:1;visibility:visible;transition:transform .2s,opacity .2s}
+@media(min-width:860px){
+  .dbar .x{display:inline}
+  .top{padding:24px 28px 0}main{padding:20px 28px 48px}
+  .top .fila{display:flex;align-items:center;justify-content:space-between;gap:24px}
+  .roles{margin-top:0;width:520px}
+  .g.c2{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
+  .g.c3{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}
+  .col{display:grid;gap:14px;align-content:start}
+  .kp.k4{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .kp.k4 div{border-right:1px solid var(--rule);padding:12px 12px 12px 12px!important}
+  .kp.k4 div:first-child{padding-left:0!important}.kp.k4 div:last-child{border-right:0}
+  h1{font-size:28px}
+}
+@media(max-width:859px){.col{display:contents}.tb .oc{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="dbar"><span><b>Demo</b> · David Sanguina Tech<span class="x"> · datos de ejemplo</span></span><a id="waTop" target="_blank" rel="noopener">Quiero la mía</a></div>
+<div class="top">
+  <div class="fila">
+    <div class="marca">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="9" fill="#0b6e4f"/><path d="M10 13h20M10 20h20M10 27h20M20 9v22" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg>
+      <div><b>Estudio Balance</b><span>Servicios contables para empresas</span></div>
+    </div>
+    <div class="roles" role="group" aria-label="Elegí quién mira la pantalla">
+      <button type="button" data-rol="cliente"><b>Cliente</b><span>ve su contabilidad</span></button>
+      <button type="button" data-rol="asistente"><b>Asistente</b><span>carga guiada</span></button>
+      <button type="button" data-rol="contadora"><b>Contadora</b><span>controla y aprueba</span></button>
+    </div>
+  </div>
+  <div class="ruta" id="ruta"></div>
+</div>
+<main id="main"></main>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const WA='595961310421';
+const wa=m=>'https://wa.me/'+WA+'?text='+encodeURIComponent(m);
+const $=id=>document.getElementById(id);
+const gs=n=>Math.round(n).toLocaleString('es-PY');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+$('waTop').href=wa('Hola David, vi la demo del sistema para estudios contables y quiero una para mi estudio.');
+
+const DIFS=[
+ {id:'d1',mov:'Transferencia recibida · 14/12',m:12500000,sug:'Factura 001-001-0000412 de Ferretería Central',por:'mismo monto, cobrada 2 días después',ok:'Cobro de la factura 0000412'},
+ {id:'d2',mov:'Débito bancario · 16/12',m:-385000,sug:'Gasto bancario: comisión por transferencias',por:'regla que el sistema aprendió en meses anteriores',ok:'Comisión bancaria'},
+ {id:'d3',mov:'Pago a proveedor · 19/12',m:-4200000,sug:'Facturas 0000087 y 0000091 de Transportes del Este',por:'la suma de las dos da el monto exacto',ok:'Pago de dos facturas de flete'},
+ {id:'d4',mov:'Depósito en efectivo · 22/12',m:1750000,sug:'',por:'',ok:''}
+];
+const INI=()=>({rol:'cliente',lang:'es',paso:0,dif:{},pedido:false,subido:false,estado:'carga',obs:'',msgs:[],vio:{a:false,c:false,p:false}});
+let S=INI(), conc=0, tT;
+
+const L=(es,en)=>S.lang==='en'?en:es;
+function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(tT);tT=setTimeout(()=>e.classList.remove('on'),2600)}
+const difOk=()=>DIFS.every(d=>S.dif[d.id]);
+const pub=()=>S.estado==='publicado';
+
+/* ---------- Recorrido ---------- */
+function ruta(){
+  $('ruta').innerHTML=`<span>Probá el recorrido:</span>
+  <i class="${S.estado!=='carga'&&S.estado!=='observado'?'ok':''}">1. Cargá el mes como Asistente</i>
+  <i class="${pub()?'ok':''}">2. Aprobá como Contadora</i>
+  <i class="${S.vio.p?'ok':''}">3. Miralo publicado como Cliente</i>
+  <button type="button" id="reset">Reiniciar demo</button>`;
+  document.querySelectorAll('.roles button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.rol===S.rol)));
+}
+
+/* ---------- Cliente ---------- */
+const MESES=[['Jul','Jul',118,92],['Ago','Aug',131,97],['Sep','Sep',124,101],['Oct','Oct',142,104],['Nov','Nov',156,112],['Dic','Dec',171,121]];
+function chart(){
+  const ch=window.innerWidth<860,W=ch?340:560,H=210,x0=34,y0=176,mx=180,bw=ch?17:26,gap=ch?4:8,step=(W-x0-8)/6;
+  let s=`<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="${L('Ventas y gastos por mes, en millones de guaraníes','Sales and expenses per month, in millions of guaraníes')}">`;
+  for(const v of [0,60,120,180]){const y=y0-v/mx*150;s+=`<line x1="${x0}" x2="${W}" y1="${y}" y2="${y}" stroke="#d5ddd6" stroke-width="1"/><text x="${x0-6}" y="${y+4}" text-anchor="end" font-size="11" fill="#5c6b64" font-family="IBM Plex Mono,monospace">${v}</text>`}
+  MESES.forEach((m,i)=>{
+    const x=x0+i*step+(step-bw*2-gap)/2, last=i===5, pend=last&&!pub();
+    const hv=m[2]/mx*150, hg=m[3]/mx*150;
+    if(pend){s+=`<rect x="${x}" y="${y0-hv}" width="${bw*2+gap}" height="${hv}" rx="3" fill="none" stroke="#9cc5b0" stroke-width="1.5" stroke-dasharray="4 4"/><text x="${x+bw+gap/2}" y="${y0-hv/2+4}" text-anchor="middle" font-size="11" fill="#5c6b64">${ch?'…':L('en proceso','in progress')}</text>`}
+    else{s+=`<rect x="${x}" y="${y0-hv}" width="${bw}" height="${hv}" rx="3" fill="#0b6e4f"><title>${m[S.lang==='en'?1:0]}: ${L('ventas','sales')} ${m[2]} M</title></rect><rect x="${x+bw+gap}" y="${y0-hg}" width="${bw}" height="${hg}" rx="3" fill="#9aa8a1"><title>${m[S.lang==='en'?1:0]}: ${L('gastos','expenses')} ${m[3]} M</title></rect>`;
+      if(i===(pub()?5:4))s+=`<text x="${x+bw/2}" y="${y0-hv-6}" text-anchor="middle" font-size="12" font-weight="600" fill="#14251e" font-family="IBM Plex Mono,monospace">${m[2]}</text><text x="${x+bw+gap+bw/2}" y="${y0-hg-6}" text-anchor="middle" font-size="12" fill="#5c6b64" font-family="IBM Plex Mono,monospace">${m[3]}</text>`}
+    s+=`<text x="${x+bw+gap/2}" y="${y0+18}" text-anchor="middle" font-size="12" fill="#5c6b64">${m[S.lang==='en'?1:0]}</text>`;
+  });
+  return s+`</svg><div class="lg"><span><i style="background:#0b6e4f"></i>${L('Ventas','Sales')}</span><span><i style="background:#9aa8a1"></i>${L('Compras y gastos','Purchases and expenses')}</span><span>${L('En millones de Gs.','In millions of Gs.')}</span></div>`;
+}
+function vCliente(){
+  const p=pub(), est=S.estado, fase=p?3:est==='control'?2:S.paso>0?1:0;
+  const k=p?{per:L('Diciembre 2026','December 2026'),v:171240000,g:121380000,i:4532000,b:184320500}:{per:L('Noviembre 2026','November 2026'),v:156480000,g:112050000,i:4039000,b:162745300};
+  const fases=[L('Documentos recibidos','Documents received'),L('En proceso','In progress'),L('En control','Under review'),L('Publicado','Published')];
+  const docs=[];
+  if(p)['Balance general','Estado de resultados','Libros IVA compras y ventas','Liquidación de IVA'].forEach((d,i)=>docs.push([[d,['Balance sheet','Income statement','VAT purchase and sales books','VAT return'][i]],L('Diciembre 2026','December 2026'),true]));
+  ['Balance general','Estado de resultados','Libros IVA compras y ventas','Comprobante de pago de IVA'].forEach((d,i)=>docs.push([[d,['Balance sheet','Income statement','VAT purchase and sales books','VAT payment receipt'][i]],L('Noviembre 2026','November 2026'),false]));
+  const pend=[];
+  if(S.pedido)pend.push({id:'dep',t:L('Comprobante del depósito del 22/12','Receipt for the deposit made on 22/12'),s:L('Gs. 1.750.000 · lo pidió tu contadora','Gs. 1.750.000 · requested by your accountant'),ok:S.subido});
+  pend.push({id:'x',t:L('Extracto bancario de diciembre','December bank statement'),s:L('Recibido el 02/01','Received on 02/01'),ok:true});
+  return `<div class="cab"><div><h1>Nordwind Trading S.A.</h1><p class="sub">${L('Tu contabilidad, siempre a la vista. Solo vos ves esta información.','Your books, always in view. Only you can see this information.')}</p></div>
+  <div class="lang" role="group" aria-label="Idioma"><button type="button" data-lang="es" aria-pressed="${S.lang==='es'}">ES</button><button type="button" data-lang="en" aria-pressed="${S.lang==='en'}">EN</button></div></div>
+  <div class="g c2"><div class="col">
+   <section class="card"><h2>${L('Cierre de diciembre 2026','December 2026 closing')}</h2>${p?`<span class="sello">${L('Controlado','Reviewed')}</span>`:''}
+    <div class="trk">${fases.map((f,i)=>`<div class="${i<=fase?'h':''} ${i===fase?'a':''}">${f}</div>`).join('')}</div>
+    <p class="nota">${p?L('Tu contadora revisó y publicó el mes. Los informes ya están en Documentos.','Your accountant reviewed and published the month. The reports are now under Documents.'):fase===2?L('La carga terminó. Tu contadora lo está revisando antes de publicarlo.','Data entry is finished. Your accountant is reviewing it before publishing.'):fase===1?L('Estamos cargando y conciliando tus movimientos.','We are entering and reconciling your transactions.'):L('Recibimos tus documentos. Empezamos la carga.','We received your documents. Data entry is starting.')}</p>
+   </section>
+   <section class="card"><h2>${L('Resumen de','Summary for')} ${k.per}</h2>
+    <div class="kp"><div><small>${L('Ventas','Sales')}</small><span class="n">${gs(k.v)}</span></div><div><small>${L('Compras y gastos','Purchases and expenses')}</small><span class="n">${gs(k.g)}</span></div><div><small>${L('IVA a pagar','VAT payable')}</small><span class="n">${gs(k.i)}</span></div><div><small>${L('Saldo en bancos','Bank balance')}</small><span class="n">${gs(k.b)}</span></div></div>
+    <p class="nota">${L('Montos en guaraníes.','Amounts in guaraníes.')}</p>
+   </section>
+   <section class="card"><h2>${L('Ventas y gastos, últimos 6 meses','Sales and expenses, last 6 months')}</h2>${chart()}</section>
+  </div><div class="col">
+   <section class="card"><h2>${L('Pendientes de tu parte','Pending on your side')}</h2>
+    <ul class="ls">${pend.map(x=>`<li><span class="t">${x.t}<small>${x.s}</small></span>${x.ok?`<span class="bd b-ok">${L('Entregado','Delivered')}</span>`:`<button class="bt p sm" type="button" data-a="subir">${L('Subir archivo','Upload file')}</button>`}</li>`).join('')}</ul>
+   </section>
+   <section class="card"><h2>${L('Documentos','Documents')}</h2>
+    <ul class="ls">${docs.map(d=>`<li><span class="t">${d[0][S.lang==='en'?1:0]}<small>${d[1]}</small></span>${d[2]?`<span class="bd b-ok">${L('Nuevo','New')}</span>`:''}<button class="bt s sm" type="button" data-a="pdf">PDF</button></li>`).join('')}</ul>
+   </section>
+   <section class="card"><h2>${L('Próximos vencimientos','Upcoming due dates')}</h2>
+    <ul class="ls"><li><span class="t">${L('IVA de diciembre','December VAT')}<small>${L('Vence el 15/01/2027','Due on 15/01/2027')}</small></span><span class="bd ${p?'b-ok':'b-w'}">${p?L('Listo para pagar','Ready to pay'):L('En preparación','Being prepared')}</span></li>
+    <li><span class="t">${L('Aporte patronal IPS','Employer social security (IPS)')}<small>${L('Vence el 12/01/2027','Due on 12/01/2027')}</small></span><span class="bd b-ok">${L('Presentado','Filed')}</span></li></ul>
+   </section>
+   <section class="card"><h2>${L('Consultas a tu contadora','Questions for your accountant')}</h2>
+    ${S.msgs.map(m=>`<div class="msg">${esc(m)}<small>${L('Enviada · tu contadora la ve en su panel','Sent · your accountant sees it on her dashboard')}</small></div>`).join('')}
+    <form id="qf" style="display:flex;gap:8px;margin-top:10px"><input class="in" id="q" maxlength="140" placeholder="${L('Escribí tu consulta','Type your question')}" aria-label="${L('Consulta','Question')}"><button class="bt p" type="submit">${L('Enviar','Send')}</button></form>
+   </section>
+  </div></div>`;
+}
+
+/* ---------- Asistente ---------- */
+function vAsistente(){
+  const p=S.paso, dev=S.estado==='observado', listo=S.estado==='control'||pub();
+  const cl=i=>i<p?'h':i===p?'a':'x';
+  const dif=DIFS.map(d=>{
+    const r=S.dif[d.id];
+    if(r)return `<div class="dif ok"><div class="l"><span>${d.mov}</span><span class="n">${d.m<0?'−':''}${gs(Math.abs(d.m))}</span></div><div class="s">${r==='pedido'?'Comprobante pedido al cliente: le aparece en su portal.':'Conciliado: '+d.ok+'.'}</div></div>`;
+    return `<div class="dif"><div class="l"><span>${d.mov}</span><span class="n">${d.m<0?'−':''}${gs(Math.abs(d.m))}</span></div>${d.sug?`<div class="s">El sistema sugiere: <b>${d.sug}</b> (${d.por}).</div><button class="bt p sm" type="button" data-a="dif" data-id="${d.id}">Aceptar sugerencia</button>`:`<div class="s">No hay ningún comprobante que coincida. Hace falta que el cliente lo mande.</div><button class="bt p sm" type="button" data-a="pedir" data-id="${d.id}">Pedir comprobante al cliente</button>`}</div>`;
+  }).join('');
+  const hechos=DIFS.filter(d=>S.dif[d.id]).length;
+  return `<div class="cab"><div><h1>Cierre de diciembre · Nordwind Trading S.A.</h1><p class="sub">Hola, Rocío. Seguí los pasos en orden: el sistema te dice qué hacer en cada uno.</p></div></div>
+  ${dev?`<div class="card" style="border-color:var(--warn);background:var(--warns);margin-bottom:14px"><h2 style="color:var(--warn);margin-bottom:4px">La contadora lo devolvió con una observación</h2><p style="font-size:15px">${esc(S.obs||'Revisar antes de volver a enviar.')}</p></div>`:''}
+  <div class="g c3"><section class="card">
+   <div class="paso ${cl(0)}"><span class="num">1</span><h3>Subir el extracto del banco</h3>
+    ${p>0?`<div class="res">extracto-diciembre.xlsx · <b>150 movimientos</b> leídos.</div>`:`<p>Arrastrás el archivo que mandó el cliente. No hay que tipear nada.</p><button class="bt p" type="button" data-a="p1">Usar el extracto de ejemplo</button>`}
+    <details><summary>¿Cómo se hace?</summary><p>El cliente sube su extracto desde el portal. Vos solo lo elegís de la lista; el sistema reconoce el formato del banco.</p></details></div>
+   <div class="paso ${cl(1)}"><span class="num">2</span><h3>Traer las compras y las ventas</h3>
+    ${p>1?`<div class="res"><b>96 ventas</b> y <b>54 compras</b> importadas de la planilla de facturación.</div>`:p===1?`<p>Se importan de la planilla de facturación del cliente, con un clic.</p><button class="bt p" type="button" data-a="p2">Importar comprobantes</button>`:''}
+   </div>
+   <div class="paso ${cl(2)}"><span class="num">3</span><h3>Conciliar automáticamente</h3>
+    ${p>2?`<div class="res"><b>146 de 150</b> movimientos conciliados solos. Quedan 4 para revisar.</div>`:p===2?`<p>El sistema empareja cada movimiento del banco con su comprobante.</p><div class="bar" style="margin-bottom:10px"><i id="cbar" style="width:${conc}%"></i></div><button class="bt p" type="button" data-a="p3" id="p3"${conc>0?' disabled':''}>${conc>0?'Conciliando…':'Conciliar'}</button>`:''}
+    <details><summary>¿Cómo se hace?</summary><p>Empareja por monto, fecha y número de comprobante. Lo que no puede resolver solo te lo deja en el paso 4, con una sugerencia.</p></details></div>
+   <div class="paso ${cl(3)}"><span class="num">4</span><h3>Revisar las diferencias${p>=3?` · ${hechos} de 4`:''}</h3>
+    ${p>=3?dif:''}</div>
+   <div class="paso ${cl(4)}"><span class="num">5</span><h3>Enviar a control</h3>
+    ${listo?`<div class="res">Enviado. La contadora ya lo tiene en su bandeja.</div>`:p===4?`<p>Con todo conciliado, se lo pasás a la contadora para que controle y apruebe.</p><button class="bt p" type="button" data-a="p5">Enviar a control</button>`:''}
+   </div>
+  </section>
+  <div class="col">
+   <section class="card"><h2>Avance del cierre</h2><div class="bar"><i style="width:${listo?100:Math.round((p+(p===3?hechos/4:0))/5*100)}%"></i></div>
+    <p class="nota">${listo?'Tu parte está terminada.':'Paso '+(Math.min(p,4)+1)+' de 5.'}</p></section>
+   <section class="card"><h2>Mis clientes de este mes</h2>
+    <ul class="ls"><li><span class="t">Nordwind Trading S.A.<small>Cierre de diciembre</small></span><span class="bd ${listo?'b-ok':dev?'b-w':'b-n'}">${listo?'Enviado':dev?'Devuelto':'En carga'}</span></li>
+    <li><span class="t">Kintaro Import S.R.L.<small>Cierre de diciembre</small></span><span class="bd b-n">Sin empezar</span></li>
+    <li><span class="t">Lumen Software S.A.<small>Cierre de diciembre</small></span><span class="bd b-ok">Enviado</span></li></ul></section>
+  </div></div>`;
+}
+
+/* ---------- Contadora ---------- */
+function vContadora(){
+  const e=S.estado, p=S.paso;
+  const nw={carga:['En carga','b-n'],observado:['Devuelto','b-w'],control:['Para controlar','b-w'],publicado:['Publicado','b-ok']}[e];
+  const av=e==='control'||pub()?100:Math.round(p/5*100);
+  const filas=[['Nordwind Trading S.A.','Rocío',av,nw,true],['Atlas Agro S.A.','Belén',100,['Para controlar','b-w']],['Lumen Software S.A.','Rocío',100,['Para controlar','b-w']],['Blue Harbor Logistics S.A.','Tamara',60,['En carga','b-n']],['Kintaro Import S.R.L.','Rocío',0,['Sin empezar','b-n']],['Verde Sur Energy S.A.','Belén',100,['Publicado','b-ok']]];
+  const para=filas.filter(f=>f[3][0]==='Para controlar').length, publ=filas.filter(f=>f[3][0]==='Publicado').length;
+  const falta=S.pedido&&!S.subido;
+  let det;
+  if(e==='control')det=`<ul class="ls ck">
+    <li><span class="t">Saldo del banco contra el libro mayor<small>Coinciden: Gs. 184.320.500</small></span></li>
+    <li><span class="t">IVA débito contra el libro de ventas<small>Coinciden</small></span></li>
+    <li><span class="t">IVA crédito contra el libro de compras<small>Coinciden</small></span></li>
+    <li><span class="t">Numeración de facturas<small>Sin saltos ni duplicadas</small></span></li>
+    <li class="${falta?'w':''}"><span class="t">Comprobantes pendientes del cliente<small>${falta?'Falta 1: depósito del 22/12, ya pedido en su portal':S.pedido?'El cliente ya subió el comprobante del depósito':'Ninguno'}</small></span></li>
+    <li class="w"><span class="t">Gasto en fletes contra el mes anterior<small>Subió 38 %. Para mirar antes de aprobar.</small></span></li></ul>
+    <label for="obs" style="display:block;font-size:13.5px;color:var(--mut);margin:14px 0 4px">Observación (solo si lo devolvés)</label>
+    <textarea id="obs" rows="2" maxlength="160" placeholder="Ej.: revisar las dos facturas de flete del 19/12"></textarea>
+    <div class="acts"><button class="bt p" type="button" data-a="aprobar">Aprobar y publicar al cliente</button><button class="bt s" type="button" data-a="devolver">Devolver a la asistente</button></div>`;
+  else if(pub())det=`<span class="sello">Controlado</span><p style="font-size:15px;margin-top:6px">Aprobado y publicado. El cliente ya ve el cierre de diciembre y sus informes en el portal.</p><div class="acts"><button class="bt s" type="button" data-ir="cliente">Ver como lo ve el cliente</button></div>`;
+  else det=`<p style="font-size:15px">${e==='observado'?'Lo devolviste con una observación. Rocío lo está corrigiendo.':'Todavía está en carga: va por el paso '+(Math.min(p,4)+1)+' de 5.'} Cuando la asistente lo envíe, acá aparecen los controles automáticos.</p><div class="acts"><button class="bt s" type="button" data-ir="asistente">Ir a la pantalla de la asistente</button></div>`;
+  return `<div class="cab"><div><h1>Panel de control · diciembre 2026</h1><p class="sub">Te llega el trabajo cerrado. Vos controlás y aprobás.</p></div></div>
+  <section class="card" style="margin-bottom:14px"><div class="kp k4"><div><small>Clientes del mes</small><span class="n">6</span></div><div><small>Para controlar</small><span class="n">${para}</span></div><div><small>Publicados</small><span class="n">${publ}</span></div><div><small>Consultas de clientes</small><span class="n">${S.msgs.length}<em>${S.msgs.length?'sin responder':''}</em></span></div></div></section>
+  <div class="g c3"><section class="card"><h2>Bandeja de cierres</h2>
+   <table class="tb"><thead><tr><th>Cliente</th><th class="oc">Asistente</th><th class="oc">Avance</th><th>Estado</th></tr></thead><tbody>
+   ${filas.map(f=>`<tr class="${f[4]?'sel':''}"><td>${f[0]}<small>Cierre de diciembre</small></td><td class="oc">${f[1]}</td><td class="oc"><div class="bar"><i style="width:${f[2]}%"></i></div></td><td><span class="bd ${f[3][1]}">${f[3][0]}</span></td></tr>`).join('')}
+   </tbody></table></section>
+  <div class="col">
+   <section class="card"><h2>Nordwind Trading S.A. · controles automáticos</h2>${det}</section>
+   ${S.msgs.length?`<section class="card"><h2>Consultas de clientes</h2>${S.msgs.map(m=>`<div class="msg">${esc(m)}<small>Nordwind Trading S.A.</small></div>`).join('')}</section>`:''}
+   <section class="card"><h2>Vencimientos de la semana</h2><ul class="ls">
+    <li><span class="t">IPS · 4 clientes<small>12/01/2027</small></span><span class="bd b-ok">Presentados</span></li>
+    <li><span class="t">IVA · Nordwind Trading S.A.<small>15/01/2027</small></span><span class="bd ${pub()?'b-ok':'b-w'}">${pub()?'Listo':'Falta aprobar'}</span></li>
+    <li><span class="t">IVA · Atlas Agro S.A.<small>17/01/2027</small></span><span class="bd b-w">Falta aprobar</span></li></ul></section>
+  </div></div>`;
+}
+
+function render(){
+  if(S.rol==='cliente'&&pub())S.vio.p=true;
+  ruta();
+  $('main').innerHTML=({cliente:vCliente,asistente:vAsistente,contadora:vContadora})[S.rol]()+
+  `<section class="cta"><h2>¿Lo querés para tu estudio?</h2><p>Lo armamos a medida: tus clientes, tus controles y tu forma de trabajar. Cada cliente entra con su usuario y ve solo lo suyo.</p><a href="${wa('Hola David, probé la demo del sistema para estudios contables y quiero una para mi estudio.')}" target="_blank" rel="noopener">Escribinos por WhatsApp</a><small>David Sanguina Tech · 0961 310 421 · Demo con datos de ejemplo: ninguna empresa es real.</small></section>`;
+  document.documentElement.lang=S.rol==='cliente'?S.lang:'es';
+}
+function ir(r){S.rol=r;render();window.scrollTo(0,0)}
+
+document.addEventListener('click',ev=>{
+  const b=ev.target.closest('button');if(!b)return;
+  if(b.dataset.rol){ir(b.dataset.rol);return}
+  if(b.dataset.ir){ir(b.dataset.ir);return}
+  if(b.dataset.lang){S.lang=b.dataset.lang;render();return}
+  if(b.id==='reset'){const r=S.rol;S=INI();S.rol=r;conc=0;render();toast('Demo reiniciada');return}
+  const a=b.dataset.a;if(!a)return;
+  if(a==='p1'){S.paso=1;render();toast('Extracto leído: 150 movimientos')}
+  else if(a==='p2'){S.paso=2;render();toast('96 ventas y 54 compras importadas')}
+  else if(a==='p3'){
+    if(conc>0)return;conc=4;b.disabled=true;b.textContent='Conciliando…';
+    const t=setInterval(()=>{conc=Math.min(100,conc+8);const e=$('cbar');if(e)e.style.width=conc+'%';if(conc>=100){clearInterval(t);conc=0;S.paso=3;render();toast('146 de 150 conciliados automáticamente')}},110);
+  }
+  else if(a==='dif'||a==='pedir'){
+    S.dif[b.dataset.id]=a==='pedir'?'pedido':'ok';if(a==='pedir')S.pedido=true;
+    if(difOk())S.paso=4;render();
+    toast(a==='pedir'?'Pedido enviado: el cliente lo ve en su portal':difOk()?'Todo conciliado. Ya podés enviar a control.':'Conciliado');
+  }
+  else if(a==='p5'){S.estado='control';S.obs='';render();toast('Enviado a control')}
+  else if(a==='aprobar'){S.estado='publicado';render();toast('Aprobado y publicado al cliente')}
+  else if(a==='devolver'){S.obs=$('obs').value.trim();S.estado='observado';S.paso=4;render();toast('Devuelto a la asistente')}
+  else if(a==='subir'){S.subido=true;render();toast(L('Archivo recibido. Tu contadora ya lo ve.','File received. Your accountant can see it now.'))}
+  else if(a==='pdf'){toast(L('En el sistema real se descarga el PDF.','In the real system this downloads the PDF.'))}
+});
+document.addEventListener('submit',ev=>{
+  if(ev.target.id!=='qf')return;ev.preventDefault();
+  const v=$('q').value.trim();if(!v){$('q').focus();return}
+  S.msgs.push(v);render();toast(L('Consulta enviada','Question sent'));
+});
+render();
+}
+</script>
+</body>
+</html>
